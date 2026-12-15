@@ -98,8 +98,12 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -123,8 +127,7 @@
               "RelativeToolTip": "Service\\Services\\IServices\\ITourService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T21:26:08.645Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T21:26:08.645Z"
             },
             {
               "$type": "Document",
@@ -136,8 +139,7 @@
               "RelativeToolTip": "Repository\\Repositories\\IRepositories\\IBaseRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T20:52:08.996Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T20:52:08.996Z"
             },
             {
               "$type": "Document",
@@ -149,8 +151,7 @@
               "RelativeToolTip": "Repository\\Repositories\\IRepositories\\ITourRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T20:52:43.017Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T20:52:43.017Z"
             },
             {
               "$type": "Document",
@@ -162,8 +163,7 @@
               "RelativeToolTip": "Repository\\Repositories\\TourRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T20:54:13.686Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T20:54:13.686Z"
             },
             {
               "$type": "Document",
@@ -175,8 +175,7 @@
               "RelativeToolTip": "Repository\\Repositories\\BookingRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAABPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T20:54:25.2Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T20:54:25.2Z"
             },
             {
               "$type": "Document",
@@ -188,8 +187,7 @@
               "RelativeToolTip": "Repository\\Repositories\\IRepositories\\IBookingRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T20:52:25.696Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T20:52:25.696Z"
             },
             {
               "$type": "Document",
@@ -201,8 +199,7 @@
               "RelativeToolTip": "Service\\Services\\IServices\\IBookingService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T21:24:59.941Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T21:24:59.941Z"
             },
             {
               "$type": "Document",
@@ -214,8 +211,7 @@
               "RelativeToolTip": "Service\\Services\\BookingService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T21:27:10.896Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T21:27:10.896Z"
             },
             {
               "$type": "Document",
@@ -227,8 +223,7 @@
               "RelativeToolTip": "Service\\Services\\UserService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T21:27:23.278Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T21:27:23.278Z"
             },
             {
               "$type": "Document",
@@ -240,8 +235,7 @@
               "RelativeToolTip": "Service\\Services\\IServices\\IUserService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T21:26:36.718Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T21:26:36.718Z"
             },
             {
               "$type": "Document",
@@ -253,8 +247,7 @@
               "RelativeToolTip": "Repository\\Repositories\\UserRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T20:55:08.289Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T20:55:08.289Z"
             },
             {
               "$type": "Document",
@@ -266,21 +259,19 @@
               "RelativeToolTip": "Repository\\Repositories\\BaseRepository.cs",
               "ViewState": "AgIAACMAAAAAAAAAAAAAADYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T20:54:05.095Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T20:54:05.095Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 11,
-              "Title": "Service",
+              "Title": "Service.csproj",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Service.csproj",
               "RelativeDocumentMoniker": "Service\\Service.csproj",
               "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Service.csproj",
               "RelativeToolTip": "Service\\Service.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-12-15T19:36:15.804Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T19:36:15.804Z"
             },
             {
               "$type": "Document",
@@ -292,8 +283,7 @@
               "RelativeToolTip": "Repository\\Repositories\\IRepositories\\IUserRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T20:53:29.792Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T20:53:29.792Z"
             },
             {
               "$type": "Document",
@@ -305,8 +295,7 @@
               "RelativeToolTip": "Repository\\Data\\AppDbContext.cs",
               "ViewState": "AgIAAAQAAAAAAAAAAADwvxMAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T20:23:54.442Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T20:23:54.442Z"
             },
             {
               "$type": "Document",
@@ -318,8 +307,7 @@
               "RelativeToolTip": "Domain\\Models\\User.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T19:41:34.934Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T19:41:34.934Z"
             },
             {
               "$type": "Document",
@@ -331,8 +319,7 @@
               "RelativeToolTip": "Domain\\Models\\Booking.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T19:41:27.607Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T19:41:27.607Z"
             },
             {
               "$type": "Document",
@@ -344,25 +331,19 @@
               "RelativeToolTip": "Domain\\Models\\Tour.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAABRAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T19:41:17.104Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T19:41:17.104Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 20,
-              "Title": "TourBooking",
+              "Title": "TourBooking.csproj",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\TourBooking.csproj",
               "RelativeDocumentMoniker": "TourBooking\\TourBooking.csproj",
               "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\TourBooking.csproj",
               "RelativeToolTip": "TourBooking\\TourBooking.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-12-15T19:36:32.577Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+              "WhenOpened": "2026-12-15T19:36:32.577Z"
             },
             {
               "$type": "Document",
@@ -374,8 +355,7 @@
               "RelativeToolTip": "Domain\\Common\\BaseEntity.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA/AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T18:43:11.474Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T18:43:11.474Z"
             },
             {
               "$type": "Document",
@@ -387,8 +367,7 @@
               "RelativeToolTip": "TourBooking\\Program.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T18:38:02.364Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T18:38:02.364Z"
             }
           ]
         }

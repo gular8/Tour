@@ -16,7 +16,7 @@ namespace Service.Services
         }
         public void Create(Tour tour)
         {
-            throw new NotImplementedException();
+            _tourRepository.Add(tour);
         }
     }
 }
