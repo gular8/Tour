@@ -26,9 +26,9 @@
 
   <ItemGroup>
     <Folder Include="Helpers\Constants\" />
-    <Folder Include="Helpers\Enums\" />
-    <Folder Include="Helpers\Exeptions\" />
+    <Folder Include="Helpers\Exceptions\" />
     <Folder Include="Helpers\Extentions\" />
+    <Folder Include="Helpers\Enums\" />
   </ItemGroup>
 
 </Project>

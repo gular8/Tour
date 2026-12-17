@@ -18,5 +18,9 @@ namespace Service.Services
         {
             _tourRepository.Add(tour);
         }
+        public List<Tour> GetAll() 
+        {
+            return _tourRepository.GetAll();
+        }
     }
 }

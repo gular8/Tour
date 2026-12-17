@@ -8,9 +8,10 @@ namespace Domain.Models
     {
         public int TourId { get; set; }
         public string CustomerName { get; set; }
-        public int SeatConut { get; set; }
-        public bool Status { get; set; }
-        public DateTime CreatedAt { get; set; }
+        public int SeatCount { get; set; }
         public Tour Tour { get; set; }
+        public decimal TotalPrice { get; set; }
+        //public BookingStatus Status { get; set; } = BookingStatus.Active;
+
     }
 }
