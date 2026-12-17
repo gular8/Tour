@@ -9,10 +9,13 @@
         public const int MinFullNameParts = 2;
         public const int MinValidId = 1;
         public const int MinTopCount = 1;
+        public const int MinTourNameLetters = 3;
+        public const int MinDestinationLetters = 3;
 
         public const int PriceDecimalPlaces = 2;
 
         public const string DateFormat = "dd.MM.yyyy";
+        public const string TourStartDateFormat = "dd.MM.yyyy HH:mm";
         public const string Ascending = "ASC";
         public const string Descending = "DESC";
     }

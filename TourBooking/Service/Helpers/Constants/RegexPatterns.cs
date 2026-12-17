@@ -4,11 +4,11 @@
     {
         // Tour name
         public const string TourName =
-            @"^(?=.*\p{L})[\p{L}0-9]+(?:[ -][\p{L}0-9]+)*$";
+            @"\A\p{L}[\p{L}0-9]*(?: [\p{L}0-9]+|-\p{L}[\p{L}0-9]*)*\z";
 
         // Destination
         public const string Destination =
-            @"^\p{L}+(?:[ -]\p{L}+)*$";
+            @"\A\p{L}+(?:[ -]\p{L}+)*\z";
 
         // Full name and customer name
         public const string FullName =

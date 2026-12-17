@@ -12,6 +12,7 @@
         public const string InvalidDateFormat = "Invalid date format.";
         public const string InvalidDateRange = "Start date cannot be greater than end date.";
         public const string InvalidPriceRange = "Minimum price cannot be greater than maximum price.";
+        public const string InvalidPriceFormat = "Price cannot contain more than two decimal places.";
         public const string InvalidConfirmation = "Please enter Y or N.";
         public const string OperationCancelled = "Operation cancelled.";
         public const string UnexpectedError = "An unexpected error occurred.";
@@ -30,7 +31,8 @@
         public const string InvalidTourPrice = "Tour price must be at least 10 AZN.";
         public const string InvalidCapacity = "Capacity must be greater than zero.";
         public const string InvalidTourStartDate = "Tour start date cannot be in the past.";
-        public const string TourAlreadyExists = "A tour with the same name, destination and start date already exists.";
+        public const string TourAlreadyExists = "A tour with the same name, destination, start date and time already exists.";
+        public const string EnterTourStartDate = "Enter tour start date and time (dd.MM.yyyy HH:mm):";
         public const string TourNotFound = "Tour not found.";
         public const string EmptyTourList = "No tours available.";
         public const string TourHasBookings = "Tour cannot be deleted because it has bookings.";
@@ -55,7 +57,6 @@
         public const string EnterDestination = "Enter destination:";
         public const string EnterTourPrice = "Enter price per person (minimum 10 AZN):";
         public const string EnterCapacity = "Enter tour capacity:";
-        public const string EnterTourStartDate = "Enter tour start date (dd.MM.yyyy):";
         public const string EnterTourKeyword = "Enter tour name or destination to search:";
         public const string EnterFilterTourName = "Enter tour name to filter (optional):";
         public const string EnterMinPrice = "Enter minimum price (optional):";

@@ -1,6 +1,7 @@
 ﻿
 
 using Domain.Common;
+using Domain.Enums;
 
 namespace Domain.Models
 {
@@ -11,7 +12,7 @@ namespace Domain.Models
         public int SeatCount { get; set; }
         public Tour Tour { get; set; }
         public decimal TotalPrice { get; set; }
-        //public BookingStatus Status { get; set; } = BookingStatus.Active;
+        public BookingStatus Status { get; set; } = BookingStatus.Active;
 
     }
 }
