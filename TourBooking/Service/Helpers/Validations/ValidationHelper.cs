@@ -26,6 +26,7 @@ namespace Service.Helpers.Validations
         public static bool IsValidEmail(string? email)
         {
             return !string.IsNullOrWhiteSpace(email) &&
+                   email.Trim().Length <= 254 &&
                    Regex.IsMatch(email.Trim(), RegexPatterns.Email);
         }
 

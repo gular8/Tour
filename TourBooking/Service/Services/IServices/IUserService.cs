@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Service.Services.IServices
+﻿namespace Service.Services.IServices
 {
-    internal interface IUserService
+    public interface IUserService
     {
+        void Register(
+            string? fullName,
+            string? email,
+            string? password,
+            string? confirmPassword);
+
+        void Login(
+            string? email,
+            string? password);
     }
 }
