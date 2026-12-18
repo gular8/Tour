@@ -53,9 +53,8 @@ namespace Service.Services
             tour.Destination = tour.Destination.Trim(' ');
 
             bool isExist = _tourRepository.GetAll().Any(t =>
-                t.Name.Trim(' ').ToLower() == tour.Name.ToLower() &&
-                t.Destination.Trim(' ').ToLower() == tour.Destination.ToLower() &&
-                t.StartDate == tour.StartDate);
+            t.Name.Trim(' ').ToLower() == tour.Name.ToLower() &&
+            t.StartDate.Date == tour.StartDate.Date);
 
             if (isExist)
                 throw new AlreadyExistsException(Messages.TourAlreadyExists);
@@ -222,7 +221,7 @@ namespace Service.Services
             if (!ValidationHelper.IsValidId(id))
                 throw new ValidationException(Messages.InvalidId);
 
-            var tour = _tourRepository.GetById(id.Value);
+            var tour = _tourRepository.GetById(id.GetValueOrDefault());
 
             if (tour == null)
                 throw new NotFoundException(Messages.TourNotFound);
@@ -320,10 +319,9 @@ namespace Service.Services
             string destination = tour.Destination.Trim(' ');
 
             bool isExist = _tourRepository.GetAll().Any(t =>
-                t.Id != existTour.Id &&
-                t.Name.Trim(' ').ToLower() == name.ToLower() &&
-                t.Destination.Trim(' ').ToLower() == destination.ToLower() &&
-                t.StartDate == tour.StartDate);
+            t.Id != existTour.Id &&
+            t.Name.Trim(' ').ToLower() == name.ToLower() &&
+            t.StartDate.Date == tour.StartDate.Date);
 
             if (isExist)
                 throw new AlreadyExistsException(Messages.TourAlreadyExists);

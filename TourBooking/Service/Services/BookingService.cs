@@ -1,5 +1,7 @@
 ﻿using Domain.Enums;
 using Domain.Models;
+using Repository.Repositories.IRepositories;
+using Repository.Repositories;
 using Service.Services.IServices;
 using System;
 using System.Collections.Generic;
@@ -11,6 +13,14 @@ namespace Service.Services
 {
     internal class BookingService : IBookingService
     {
+        private readonly IBookingRepository _bookingRepository;
+        private readonly ITourRepository _tourRepository;
+
+        public BookingService()
+        {
+            _bookingRepository = new BookingRepository();
+            _tourRepository = new TourRepository();
+        }
         public void CancelBooking(int? bookingId)
         {
             throw new NotImplementedException();

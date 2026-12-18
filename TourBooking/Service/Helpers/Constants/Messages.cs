@@ -31,7 +31,7 @@
         public const string InvalidTourPrice = "Tour price must be at least 10 AZN.";
         public const string InvalidCapacity = "Capacity must be greater than zero.";
         public const string InvalidTourStartDate = "Tour start date cannot be in the past.";
-        public const string TourAlreadyExists = "A tour with the same name, destination, start date and time already exists.";
+        public const string TourAlreadyExists = "A tour with the same name already exists on this date.";
         public const string EnterTourStartDate = "Enter tour start date and time (dd.MM.yyyy HH:mm):";
         public const string TourNotFound = "Tour not found.";
         public const string EmptyTourList = "No tours available.";
