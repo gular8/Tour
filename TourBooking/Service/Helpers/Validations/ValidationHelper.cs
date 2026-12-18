@@ -7,14 +7,26 @@ namespace Service.Helpers.Validations
     {
         public static bool IsValidTourName(string? name)
         {
-            return !string.IsNullOrWhiteSpace(name) &&
-                   Regex.IsMatch(name.Trim(), RegexPatterns.TourName);
+            if (string.IsNullOrWhiteSpace(name))
+                return false;
+
+            name = name.Trim();
+
+            return name.Count(char.IsLetter) >=
+                   ValidationConstants.MinTourNameLetters
+                   && Regex.IsMatch(name, RegexPatterns.TourName);
         }
 
         public static bool IsValidDestination(string? destination)
         {
-            return !string.IsNullOrWhiteSpace(destination) &&
-                   Regex.IsMatch(destination.Trim(), RegexPatterns.Destination);
+            if (string.IsNullOrWhiteSpace(destination))
+                return false;
+
+            destination = destination.Trim();
+
+            return destination.Count(char.IsLetter) >=
+                   ValidationConstants.MinDestinationLetters
+                   && Regex.IsMatch(destination, RegexPatterns.Destination);
         }
 
         public static bool IsValidFullName(string? fullName)

@@ -8,6 +8,7 @@ using Service.Helpers.Extensions;
 using Service.Helpers.Validations;
 using System.Globalization;
 using Service.Helpers.Inputs;
+using Service.Helpers.Visualizations;
 
 namespace TourBooking.Controller
 {
@@ -129,7 +130,15 @@ namespace TourBooking.Controller
                     }
                 }
 
+             
+                SeatMapHelper.ShowSeatMap(
+                selectedTour.Name,
+                selectedTour.Capacity,
+                _tourService.GetAvailableSeats(selectedTour.Id));
+
+
                 // CustomerName validation
+
                 string customerName;
 
                 while (true)

@@ -7,6 +7,7 @@ using Service.Helpers.Extensions;
 using Service.Helpers.Validations;
 using System.Globalization;
 using Service.Helpers.Inputs;
+using Service.Helpers.Visualizations;
 
 namespace TourBooking.Controller
 {
@@ -741,26 +742,10 @@ namespace TourBooking.Controller
                         int availableSeats =
                             _tourService.GetAvailableSeats(id);
 
-                        int bookedSeats =
-                            tour.Capacity - availableSeats;
-
-                        $"Tour: {tour.Name}".WriteInfo();
-
-                        $"Capacity: {tour.Capacity}".WriteInfo();
-
-                        $"{Messages.BookedSeats} {bookedSeats}"
-                            .WriteInfo();
-
-                        if (availableSeats == 0)
-                        {
-                            $"{Messages.AvailableSeats} {availableSeats}"
-                                .WriteWarning();
-                        }
-                        else
-                        {
-                            $"{Messages.AvailableSeats} {availableSeats}"
-                                .WriteSuccess();
-                        }
+                        SeatMapHelper.ShowSeatMap(
+                            tour.Name,
+                            tour.Capacity,
+                            availableSeats);
 
                         return;
                     }
