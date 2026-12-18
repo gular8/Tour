@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Service.Helpers.Exceptions
 {
-    internal class OperationNotAllowedException : Exception
+    public class OperationNotAllowedException : Exception
     {
         public OperationNotAllowedException(string message) : base(message) { }
     }

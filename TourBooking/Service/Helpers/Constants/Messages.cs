@@ -84,6 +84,7 @@
         public const string NoBookingsForTour = "No bookings found for this tour.";
         public const string NoMatchingBookings = "No matching bookings found.";
         public const string InvalidTotalPrice = "Booking total price is invalid.";
+        public const string NoAvailableTours = "There are no available tours for booking.";
 
 
         // ================= BOOKING SUCCESS MESSAGES =================
