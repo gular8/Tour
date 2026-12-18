@@ -2,7 +2,7 @@
 
 namespace Service.Helpers.Enums
 {
-    internal enum LogRegOperations
+    public enum LogRegOperations
     {
         Exit = 0,
         Register = 1,

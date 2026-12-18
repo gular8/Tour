@@ -3,16 +3,52 @@
   "WorkspaceRootPath": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\tourbooking\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|solutionrelative:tourbooking\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\service\\helpers\\enums\\operations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|solutionrelative:service\\helpers\\enums\\operations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\service\\helpers\\enums\\logregoperations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|solutionrelative:service\\helpers\\enums\\logregoperations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\tourbooking\\controller\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|solutionrelative:tourbooking\\controller\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\tourbooking\\controller\\tourcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|solutionrelative:tourbooking\\controller\\tourcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\service\\helpers\\constants\\messages.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|solutionrelative:service\\helpers\\constants\\messages.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\tourbooking\\controller\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|solutionrelative:tourbooking\\controller\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\service\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|solutionrelative:service\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\service\\services\\iservices\\iuserservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|solutionrelative:service\\services\\iservices\\iuserservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\service\\helpers\\inputs\\inputhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|solutionrelative:service\\helpers\\inputs\\inputhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\service\\helpers\\validations\\validationhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|solutionrelative:service\\helpers\\validations\\validationhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5D5C3A42-F99D-4BD4-8D3E-67BF12C07BFD}|Domain\\Domain.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\domain\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5D5C3A42-F99D-4BD4-8D3E-67BF12C07BFD}|Domain\\Domain.csproj|solutionrelative:domain\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\service\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|solutionrelative:service\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D6A09540-05A7-419B-A56C-C6EB5B87E451}|Repository\\Repository.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\repository\\repositories\\irepositories\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -25,10 +61,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\service\\helpers\\security\\passwordhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|solutionrelative:service\\helpers\\security\\passwordhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\service\\services\\iservices\\iuserservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|solutionrelative:service\\services\\iservices\\iuserservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\service\\services\\iservices\\itourservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -45,18 +77,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{D6A09540-05A7-419B-A56C-C6EB5B87E451}|Repository\\Repository.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\repository\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D6A09540-05A7-419B-A56C-C6EB5B87E451}|Repository\\Repository.csproj|solutionrelative:repository\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\tourbooking\\controller\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|solutionrelative:tourbooking\\controller\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\tourbooking\\controller\\tourcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|solutionrelative:tourbooking\\controller\\tourcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\service\\helpers\\constants\\messages.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|solutionrelative:service\\helpers\\constants\\messages.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\service\\services\\bookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -111,14 +131,6 @@
       "RelativeMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|solutionrelative:service\\helpers\\exceptions\\notfoundexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\service\\helpers\\enums\\logregoperations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|solutionrelative:service\\helpers\\enums\\logregoperations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\service\\helpers\\enums\\operations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DA731B96-3846-41E9-BD30-A58045C7C4BE}|Service\\Service.csproj|solutionrelative:service\\helpers\\enums\\operations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{D6A09540-05A7-419B-A56C-C6EB5B87E451}|Repository\\Repository.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\repository\\repositories\\bookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D6A09540-05A7-419B-A56C-C6EB5B87E451}|Repository\\Repository.csproj|solutionrelative:repository\\repositories\\bookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -135,20 +147,12 @@
       "RelativeMoniker": "D:0:0:{D6A09540-05A7-419B-A56C-C6EB5B87E451}|Repository\\Repository.csproj|solutionrelative:repository\\repositories\\irepositories\\ibookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\tourbooking\\controller\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|solutionrelative:tourbooking\\controller\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{D6A09540-05A7-419B-A56C-C6EB5B87E451}|Repository\\Repository.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\repository\\repositories\\tourrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D6A09540-05A7-419B-A56C-C6EB5B87E451}|Repository\\Repository.csproj|solutionrelative:repository\\repositories\\tourrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\tourbooking\\tourbooking.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|solutionrelative:tourbooking\\tourbooking.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|c:\\users\\msi\\onedrive\\desktop\\tour\\tourbooking\\tourbooking\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9047B543-1C16-4116-ABFA-AB11BB2FDCD0}|TourBooking\\TourBooking.csproj|solutionrelative:tourbooking\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -158,7 +162,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 8,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Bookmark",
@@ -166,85 +170,150 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "PasswordHelper.cs",
-              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Security\\PasswordHelper.cs",
-              "RelativeDocumentMoniker": "Service\\Helpers\\Security\\PasswordHelper.cs",
-              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Security\\PasswordHelper.cs",
-              "RelativeToolTip": "Service\\Helpers\\Security\\PasswordHelper.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC8AAAABAAAAAAAAAA==",
+              "DocumentIndex": 4,
+              "Title": "TourController.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\Controller\\TourController.cs",
+              "RelativeDocumentMoniker": "TourBooking\\Controller\\TourController.cs",
+              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\Controller\\TourController.cs",
+              "RelativeToolTip": "TourBooking\\Controller\\TourController.cs",
+              "ViewState": "AgIAAEQDAAAAAAAAAAAAAFQDAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T16:45:08.565Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "IUserRepository.cs",
-              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Repository\\Repositories\\IRepositories\\IUserRepository.cs",
-              "RelativeDocumentMoniker": "Repository\\Repositories\\IRepositories\\IUserRepository.cs",
-              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Repository\\Repositories\\IRepositories\\IUserRepository.cs",
-              "RelativeToolTip": "Repository\\Repositories\\IRepositories\\IUserRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T20:53:29.792Z",
+              "WhenOpened": "2026-12-15T23:18:42.452Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "IUserService.cs",
-              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Services\\IServices\\IUserService.cs",
-              "RelativeDocumentMoniker": "Service\\Services\\IServices\\IUserService.cs",
-              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Services\\IServices\\IUserService.cs",
-              "RelativeToolTip": "Service\\Services\\IServices\\IUserService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Title": "UserController.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\Controller\\UserController.cs",
+              "RelativeDocumentMoniker": "TourBooking\\Controller\\UserController.cs",
+              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\Controller\\UserController.cs",
+              "RelativeToolTip": "TourBooking\\Controller\\UserController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKUAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T21:26:36.718Z",
+              "WhenOpened": "2026-12-15T23:19:01.057Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Messages.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Constants\\Messages.cs",
+              "RelativeDocumentMoniker": "Service\\Helpers\\Constants\\Messages.cs",
+              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Constants\\Messages.cs",
+              "RelativeToolTip": "Service\\Helpers\\Constants\\Messages.cs",
+              "ViewState": "AgIAAGcAAAAAAAAAAAAAAH0AAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T21:42:45.093Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "BookingController.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\Controller\\BookingController.cs",
+              "RelativeDocumentMoniker": "TourBooking\\Controller\\BookingController.cs",
+              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\Controller\\BookingController.cs",
+              "RelativeToolTip": "TourBooking\\Controller\\BookingController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgDAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T23:18:52.009Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\Program.cs",
+              "RelativeDocumentMoniker": "TourBooking\\Program.cs",
+              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\Program.cs",
+              "RelativeToolTip": "TourBooking\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T18:38:02.364Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 7,
-              "Title": "ITourService.cs",
-              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Services\\IServices\\ITourService.cs",
-              "RelativeDocumentMoniker": "Service\\Services\\IServices\\ITourService.cs",
-              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Services\\IServices\\ITourService.cs",
-              "RelativeToolTip": "Service\\Services\\IServices\\ITourService.cs",
-              "ViewState": "AgIAAAEAAAAAAAAAAAAAAB8AAAA1AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T21:26:08.645Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
               "Title": "UserService.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Services\\UserService.cs",
               "RelativeDocumentMoniker": "Service\\Services\\UserService.cs",
               "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Services\\UserService.cs",
               "RelativeToolTip": "Service\\Services\\UserService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAcAAAAAAAAAA==",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAACsAAABOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T21:27:23.278Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "ITourRepository.cs",
-              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Repository\\Repositories\\IRepositories\\ITourRepository.cs",
-              "RelativeDocumentMoniker": "Repository\\Repositories\\IRepositories\\ITourRepository.cs",
-              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Repository\\Repositories\\IRepositories\\ITourRepository.cs",
-              "RelativeToolTip": "Repository\\Repositories\\IRepositories\\ITourRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "LogRegOperations.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Enums\\LogRegOperations.cs",
+              "RelativeDocumentMoniker": "Service\\Helpers\\Enums\\LogRegOperations.cs",
+              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Enums\\LogRegOperations.cs",
+              "RelativeToolTip": "Service\\Helpers\\Enums\\LogRegOperations.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T20:52:43.017Z",
+              "WhenOpened": "2026-12-17T21:33:22.31Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "Operations.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Enums\\Operations.cs",
+              "RelativeDocumentMoniker": "Service\\Helpers\\Enums\\Operations.cs",
+              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Enums\\Operations.cs",
+              "RelativeToolTip": "Service\\Helpers\\Enums\\Operations.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T21:31:46.804Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "IUserService.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Services\\IServices\\IUserService.cs",
+              "RelativeDocumentMoniker": "Service\\Services\\IServices\\IUserService.cs",
+              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Services\\IServices\\IUserService.cs",
+              "RelativeToolTip": "Service\\Services\\IServices\\IUserService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T21:26:36.718Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "InputHelper.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Inputs\\InputHelper.cs",
+              "RelativeDocumentMoniker": "Service\\Helpers\\Inputs\\InputHelper.cs",
+              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Inputs\\InputHelper.cs",
+              "RelativeToolTip": "Service\\Helpers\\Inputs\\InputHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-18T17:07:43.054Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ValidationHelper.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Validations\\ValidationHelper.cs",
+              "RelativeDocumentMoniker": "Service\\Helpers\\Validations\\ValidationHelper.cs",
+              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Validations\\ValidationHelper.cs",
+              "RelativeToolTip": "Service\\Helpers\\Validations\\ValidationHelper.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAA0wBMAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T21:59:40.713Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
               "Title": "User.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Domain\\Models\\User.cs",
               "RelativeDocumentMoniker": "Domain\\Models\\User.cs",
@@ -252,25 +321,59 @@
               "RelativeToolTip": "Domain\\Models\\User.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T19:41:34.934Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T19:41:34.934Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "ValidationHelper.cs",
-              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Validations\\ValidationHelper.cs",
-              "RelativeDocumentMoniker": "Service\\Helpers\\Validations\\ValidationHelper.cs",
-              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Validations\\ValidationHelper.cs",
-              "RelativeToolTip": "Service\\Helpers\\Validations\\ValidationHelper.cs",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAUwBMAAAA8AAAAAAAAAA==",
+              "DocumentIndex": 13,
+              "Title": "ITourRepository.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Repository\\Repositories\\IRepositories\\ITourRepository.cs",
+              "RelativeDocumentMoniker": "Repository\\Repositories\\IRepositories\\ITourRepository.cs",
+              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Repository\\Repositories\\IRepositories\\ITourRepository.cs",
+              "RelativeToolTip": "Repository\\Repositories\\IRepositories\\ITourRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T21:59:40.713Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T20:52:43.017Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 15,
+              "Title": "ITourService.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Services\\IServices\\ITourService.cs",
+              "RelativeDocumentMoniker": "Service\\Services\\IServices\\ITourService.cs",
+              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Services\\IServices\\ITourService.cs",
+              "RelativeToolTip": "Service\\Services\\IServices\\ITourService.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAAAB8AAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T21:26:08.645Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "IUserRepository.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Repository\\Repositories\\IRepositories\\IUserRepository.cs",
+              "RelativeDocumentMoniker": "Repository\\Repositories\\IRepositories\\IUserRepository.cs",
+              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Repository\\Repositories\\IRepositories\\IUserRepository.cs",
+              "RelativeToolTip": "Repository\\Repositories\\IRepositories\\IUserRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T20:53:29.792Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "PasswordHelper.cs",
+              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Security\\PasswordHelper.cs",
+              "RelativeDocumentMoniker": "Service\\Helpers\\Security\\PasswordHelper.cs",
+              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Security\\PasswordHelper.cs",
+              "RelativeToolTip": "Service\\Helpers\\Security\\PasswordHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-18T16:45:08.565Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
               "Title": "AppDbContext.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Repository\\Data\\AppDbContext.cs",
               "RelativeDocumentMoniker": "Repository\\Data\\AppDbContext.cs",
@@ -278,12 +381,11 @@
               "RelativeToolTip": "Repository\\Data\\AppDbContext.cs",
               "ViewState": "AgIAAAQAAAAAAAAAAADwvxMAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T20:23:54.442Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T20:23:54.442Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 18,
               "Title": "UserRepository.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Repository\\Repositories\\UserRepository.cs",
               "RelativeDocumentMoniker": "Repository\\Repositories\\UserRepository.cs",
@@ -291,25 +393,11 @@
               "RelativeToolTip": "Repository\\Repositories\\UserRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T20:55:08.289Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T20:55:08.289Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "BookingController.cs",
-              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\Controller\\BookingController.cs",
-              "RelativeDocumentMoniker": "TourBooking\\Controller\\BookingController.cs",
-              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\Controller\\BookingController.cs",
-              "RelativeToolTip": "TourBooking\\Controller\\BookingController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACwCAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T23:18:52.009Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 16,
               "Title": "IBookingService.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Services\\IServices\\IBookingService.cs",
               "RelativeDocumentMoniker": "Service\\Services\\IServices\\IBookingService.cs",
@@ -317,12 +405,11 @@
               "RelativeToolTip": "Service\\Services\\IServices\\IBookingService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T21:24:59.941Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-15T21:24:59.941Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 20,
               "Title": "TourService.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Services\\TourService.cs",
               "RelativeDocumentMoniker": "Service\\Services\\TourService.cs",
@@ -334,7 +421,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 23,
               "Title": "Booking.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Domain\\Models\\Booking.cs",
               "RelativeDocumentMoniker": "Domain\\Models\\Booking.cs",
@@ -346,7 +433,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 26,
               "Title": "BookingStatus.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Domain\\Enums\\BookingStatus.cs",
               "RelativeDocumentMoniker": "Domain\\Enums\\BookingStatus.cs",
@@ -358,7 +445,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 19,
               "Title": "BookingService.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Services\\BookingService.cs",
               "RelativeDocumentMoniker": "Service\\Services\\BookingService.cs",
@@ -370,7 +457,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 22,
               "Title": "Tour.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Domain\\Models\\Tour.cs",
               "RelativeDocumentMoniker": "Domain\\Models\\Tour.cs",
@@ -382,31 +469,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "TourController.cs",
-              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\Controller\\TourController.cs",
-              "RelativeDocumentMoniker": "TourBooking\\Controller\\TourController.cs",
-              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\Controller\\TourController.cs",
-              "RelativeToolTip": "TourBooking\\Controller\\TourController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADoCAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T23:18:42.452Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "Messages.cs",
-              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Constants\\Messages.cs",
-              "RelativeDocumentMoniker": "Service\\Helpers\\Constants\\Messages.cs",
-              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Constants\\Messages.cs",
-              "RelativeToolTip": "Service\\Helpers\\Constants\\Messages.cs",
-              "ViewState": "AgIAAD0AAAAAAAAAAAAAAFUAAABSAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T21:42:45.093Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 25,
               "Title": "BaseEntity.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Domain\\Common\\BaseEntity.cs",
               "RelativeDocumentMoniker": "Domain\\Common\\BaseEntity.cs",
@@ -418,7 +481,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 21,
               "Title": "VlidationConstants.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Constants\\VlidationConstants.cs",
               "RelativeDocumentMoniker": "Service\\Helpers\\Constants\\VlidationConstants.cs",
@@ -430,7 +493,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 24,
               "Title": "ConsoleExtentions.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Extentions\\ConsoleExtentions.cs",
               "RelativeDocumentMoniker": "Service\\Helpers\\Extentions\\ConsoleExtentions.cs",
@@ -442,7 +505,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 27,
               "Title": "RegexPatterns.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Constants\\RegexPatterns.cs",
               "RelativeDocumentMoniker": "Service\\Helpers\\Constants\\RegexPatterns.cs",
@@ -454,7 +517,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 29,
               "Title": "AuthenticationException.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Exceptions\\AuthenticationException.cs",
               "RelativeDocumentMoniker": "Service\\Helpers\\Exceptions\\AuthenticationException.cs",
@@ -466,7 +529,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 30,
               "Title": "InsufficientSeatsException.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Exceptions\\InsufficientSeatsException.cs",
               "RelativeDocumentMoniker": "Service\\Helpers\\Exceptions\\InsufficientSeatsException.cs",
@@ -478,7 +541,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 31,
               "Title": "NotFoundException.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Exceptions\\NotFoundException.cs",
               "RelativeDocumentMoniker": "Service\\Helpers\\Exceptions\\NotFoundException.cs",
@@ -490,7 +553,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 28,
               "Title": "AlreadyExistsException.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Exceptions\\AlreadyExistsException.cs",
               "RelativeDocumentMoniker": "Service\\Helpers\\Exceptions\\AlreadyExistsException.cs",
@@ -502,31 +565,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
-              "Title": "LogRegOperations.cs",
-              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Enums\\LogRegOperations.cs",
-              "RelativeDocumentMoniker": "Service\\Helpers\\Enums\\LogRegOperations.cs",
-              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Enums\\LogRegOperations.cs",
-              "RelativeToolTip": "Service\\Helpers\\Enums\\LogRegOperations.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T21:33:22.31Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "Operations.cs",
-              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Enums\\Operations.cs",
-              "RelativeDocumentMoniker": "Service\\Helpers\\Enums\\Operations.cs",
-              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Service\\Helpers\\Enums\\Operations.cs",
-              "RelativeToolTip": "Service\\Helpers\\Enums\\Operations.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T21:31:46.804Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 32,
               "Title": "BookingRepository.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Repository\\Repositories\\BookingRepository.cs",
               "RelativeDocumentMoniker": "Repository\\Repositories\\BookingRepository.cs",
@@ -538,7 +577,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 34,
               "Title": "IBaseRepository.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Repository\\Repositories\\IRepositories\\IBaseRepository.cs",
               "RelativeDocumentMoniker": "Repository\\Repositories\\IRepositories\\IBaseRepository.cs",
@@ -550,7 +589,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 33,
               "Title": "BaseRepository.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Repository\\Repositories\\BaseRepository.cs",
               "RelativeDocumentMoniker": "Repository\\Repositories\\BaseRepository.cs",
@@ -562,7 +601,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 35,
               "Title": "IBookingRepository.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Repository\\Repositories\\IRepositories\\IBookingRepository.cs",
               "RelativeDocumentMoniker": "Repository\\Repositories\\IRepositories\\IBookingRepository.cs",
@@ -574,19 +613,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
-              "Title": "UserController.cs",
-              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\Controller\\UserController.cs",
-              "RelativeDocumentMoniker": "TourBooking\\Controller\\UserController.cs",
-              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\Controller\\UserController.cs",
-              "RelativeToolTip": "TourBooking\\Controller\\UserController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T23:19:01.057Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 36,
               "Title": "TourRepository.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\Repository\\Repositories\\TourRepository.cs",
               "RelativeDocumentMoniker": "Repository\\Repositories\\TourRepository.cs",
@@ -598,7 +625,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 37,
               "Title": "TourBooking.csproj",
               "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\TourBooking.csproj",
               "RelativeDocumentMoniker": "TourBooking\\TourBooking.csproj",
@@ -607,18 +634,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
               "WhenOpened": "2026-12-15T19:36:32.577Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 36,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\Program.cs",
-              "RelativeDocumentMoniker": "TourBooking\\Program.cs",
-              "ToolTip": "C:\\Users\\MSI\\OneDrive\\Desktop\\Tour\\TourBooking\\TourBooking\\Program.cs",
-              "RelativeToolTip": "TourBooking\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T18:38:02.364Z"
             }
           ]
         }

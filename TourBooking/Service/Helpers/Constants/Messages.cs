@@ -122,6 +122,8 @@
         public const string EmptyConfirmPassword = "Confirm password cannot be empty.";
         public const string PasswordsDoNotMatch = "Passwords do not match.";
         public const string InvalidCredentials = "Invalid email or password.";
+        public const string ConfirmLoginRetry = "Would you like to try again? (Y/N):";
+        public const string ConfirmRetry = "Would you like to try again? (Y/N):";
 
 
         // ================= USER SUCCESS MESSAGES =================

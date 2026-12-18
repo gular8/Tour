@@ -40,12 +40,8 @@ namespace Service.Services
             if (!ValidationHelper.IsValidEmail(email))
                 throw new ValidationException(Messages.InvalidEmail);
 
-            bool emailExists = _userRepository.GetAll()
-                .Any(u => u.Email.Trim().ToLowerInvariant() == email);
-
-            if (emailExists)
-                throw new AlreadyExistsException(
-                    Messages.EmailAlreadyExists);
+            if (IsEmailTaken(email))
+                throw new AlreadyExistsException(Messages.EmailAlreadyExists);
 
             if (string.IsNullOrWhiteSpace(password))
                 throw new ValidationException(Messages.EmptyPassword);
@@ -95,6 +91,14 @@ namespace Service.Services
             if (!isPasswordCorrect)
                 throw new AuthenticationException(
                     Messages.InvalidCredentials);
+        }
+
+        public bool IsEmailTaken(string email)
+        {
+            email = email.Trim().ToLowerInvariant();
+
+            return _userRepository.GetAll()
+                .Any(u => u.Email.Trim().ToLowerInvariant() == email);
         }
     }
 }

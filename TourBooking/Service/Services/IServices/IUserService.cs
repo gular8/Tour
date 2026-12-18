@@ -11,5 +11,6 @@
         void Login(
             string? email,
             string? password);
+        bool IsEmailTaken(string email);
     }
 }

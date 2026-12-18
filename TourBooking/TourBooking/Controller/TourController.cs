@@ -6,6 +6,7 @@ using Service.Helpers.Exceptions;
 using Service.Helpers.Extensions;
 using Service.Helpers.Validations;
 using System.Globalization;
+using Service.Helpers.Inputs;
 
 namespace TourBooking.Controller
 {
@@ -47,59 +48,92 @@ namespace TourBooking.Controller
         {
             try
             {
-                Messages.EnterTourName.WriteInput();
-                string name = Console.ReadLine();
+                string name;
+                string destination;
+                decimal price;
+                DateTime startDate;
 
-                Messages.EnterDestination.WriteInput();
-                string destination = Console.ReadLine();
-
-                Messages.EnterTourPrice.WriteInput();
-                string priceInput = Console.ReadLine();
-
-                if (!ValidationHelper.IsValidDecimal(priceInput))
-                    throw new ValidationException(Messages.InvalidPriceFormat);
-
-                decimal price = decimal.Parse(
-                    priceInput.Trim().Replace(',', '.'),
-                    CultureInfo.InvariantCulture);
-
-                Messages.EnterCapacity.WriteInput();
-                string capacityInput = Console.ReadLine();
-
-                if (!ValidationHelper.IsValidPositiveInteger(capacityInput))
-                    throw new ValidationException(Messages.InvalidCapacity);
-
-                int capacity = int.Parse(capacityInput.Trim());
-
-                Messages.EnterTourStartDate.WriteInput();
-                string dateInput = Console.ReadLine();
-
-                if (!DateTime.TryParseExact(
-                    dateInput?.Trim(),
-                    ValidationConstants.TourStartDateFormat,
-                    CultureInfo.InvariantCulture,
-                    DateTimeStyles.None,
-                    out DateTime startDate))
-                    throw new ValidationException(Messages.InvalidDateFormat);
-
-                Tour tour = new Tour
+                while (true)
                 {
-                    Name = name,
-                    Destination = destination,
-                    Price = price,
-                    Capacity = capacity,
-                    StartDate = startDate
-                };
+                    name = InputHelper.ReadRequiredString(
+                        Messages.EnterTourName,
+                        Messages.EmptyTourName);
 
-                _tourService.Create(tour);
+                    if (ValidationHelper.IsValidTourName(name))
+                        break;
 
-                Messages.TourCreated.WriteSuccess();
+                    Messages.InvalidTourName.WriteError();
+                }
+
+                while (true)
+                {
+                    destination = InputHelper.ReadRequiredString(
+                        Messages.EnterDestination,
+                        Messages.EmptyDestination);
+
+                    if (ValidationHelper.IsValidDestination(destination))
+                        break;
+
+                    Messages.InvalidDestination.WriteError();
+                }
+
+                while (true)
+                {
+                    price = InputHelper.ReadDecimal(
+                        Messages.EnterTourPrice,
+                        Messages.InvalidPriceFormat);
+
+                    if (price >= ValidationConstants.MinTourPrice)
+                        break;
+
+                    Messages.InvalidTourPrice.WriteError();
+                }
+
+                int capacity = InputHelper.ReadPositiveInteger(
+                    Messages.EnterCapacity,
+                    Messages.InvalidCapacity);
+
+                while (true)
+                {
+                    startDate = InputHelper.ReadDate(
+                        Messages.EnterTourStartDate,
+                        ValidationConstants.TourStartDateFormat);
+
+                    if (startDate <= DateTime.Now)
+                    {
+                        Messages.InvalidTourStartDate.WriteError();
+                        continue;
+                    }
+
+                    Tour tour = new Tour
+                    {
+                        Name = name,
+                        Destination = destination,
+                        Price = price,
+                        Capacity = capacity,
+                        StartDate = startDate
+                    };
+
+                    try
+                    {
+                        _tourService.Create(tour);
+
+                        Messages.TourCreated.WriteSuccess();
+                        break;
+                    }
+                    catch (AlreadyExistsException ex)
+                    {
+                        ex.Message.WriteError();
+
+                        "Please select another start date.".WriteWarning();
+                    }
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                Messages.OperationCancelled.WriteWarning();
             }
             catch (ValidationException ex)
-            {
-                ex.Message.WriteError();
-            }
-            catch (AlreadyExistsException ex)
             {
                 ex.Message.WriteError();
             }
@@ -136,25 +170,34 @@ namespace TourBooking.Controller
         {
             try
             {
-                Messages.EnterTourId.WriteInput();
-                string idInput = Console.ReadLine();
+                while (true)
+                {
+                    int id = InputHelper.ReadPositiveInteger(
+                        Messages.EnterTourId,
+                        Messages.InvalidId);
 
-                if (!ValidationHelper.IsValidPositiveInteger(idInput))
-                    throw new ValidationException(Messages.InvalidId);
+                    try
+                    {
+                        var tour = _tourService.GetById(id);
 
-                int id = int.Parse(idInput.Trim());
+                        ShowTourInfo(tour);
+                        break;
+                    }
+                    catch (NotFoundException ex)
+                    {
+                        ex.Message.WriteWarning();
 
-                var tour = _tourService.GetById(id);
-
-                ShowTourInfo(tour);
+                        if (!InputHelper.ReadConfirmation(
+                            Messages.ConfirmRetry))
+                        {
+                            return;
+                        }
+                    }
+                }
             }
-            catch (ValidationException ex)
+            catch (OperationCanceledException)
             {
-                ex.Message.WriteError();
-            }
-            catch (NotFoundException ex)
-            {
-                ex.Message.WriteWarning();
+                Messages.OperationCancelled.WriteWarning();
             }
             catch (Exception)
             {
@@ -166,48 +209,50 @@ namespace TourBooking.Controller
         {
             try
             {
-                Messages.EnterTourId.WriteInput();
-                string idInput = Console.ReadLine();
-
-                if (!ValidationHelper.IsValidPositiveInteger(idInput))
-                    throw new ValidationException(Messages.InvalidId);
-
-                int id = int.Parse(idInput.Trim());
-
-                var tour = _tourService.GetById(id);
-
-                ShowTourInfo(tour);
-
-                Messages.ConfirmTourDelete.WriteWarning();
-
-                string confirmation = Console.ReadLine()?.Trim().ToUpper();
-
-                while (confirmation != "Y" && confirmation != "N")
+                while (true)
                 {
-                    Messages.InvalidConfirmation.WriteError();
+                    int id = InputHelper.ReadPositiveInteger(
+                        Messages.EnterTourId,
+                        Messages.InvalidId);
 
-                    confirmation = Console.ReadLine()?.Trim().ToUpper();
+                    try
+                    {
+                        var tour = _tourService.GetById(id);
+
+                        ShowTourInfo(tour);
+
+                        bool confirmation = InputHelper.ReadConfirmation(
+                            Messages.ConfirmTourDelete);
+
+                        if (!confirmation)
+                        {
+                            Messages.OperationCancelled.WriteWarning();
+                            return;
+                        }
+
+                        _tourService.Delete(id);
+
+                        Messages.TourDeleted.WriteSuccess();
+                        return;
+                    }
+                    catch (NotFoundException ex)
+                    {
+                        ex.Message.WriteWarning();
+                    }
+                    catch (OperationNotAllowedException ex)
+                    {
+                        ex.Message.WriteError();
+                    }
+
+                    if (!InputHelper.ReadConfirmation(Messages.ConfirmRetry))
+                        return;
                 }
-
-                if (confirmation == "N")
-                {
-                    Messages.OperationCancelled.WriteWarning();
-                    return;
-                }
-
-                _tourService.Delete(id);
-
-                Messages.TourDeleted.WriteSuccess();
+            }
+            catch (OperationCanceledException)
+            {
+                Messages.OperationCancelled.WriteWarning();
             }
             catch (ValidationException ex)
-            {
-                ex.Message.WriteError();
-            }
-            catch (NotFoundException ex)
-            {
-                ex.Message.WriteWarning();
-            }
-            catch (OperationNotAllowedException ex)
             {
                 ex.Message.WriteError();
             }
@@ -221,96 +266,213 @@ namespace TourBooking.Controller
         {
             try
             {
-                Messages.EnterTourId.WriteInput();
-                string? idInput = Console.ReadLine();
+                Tour existingTour;
 
-                if (!ValidationHelper.IsValidPositiveInteger(idInput))
-                    throw new ValidationException(Messages.InvalidId);
-
-                int id = int.Parse(idInput!.Trim());
-
-                var existTour = _tourService.GetById(id);
-
-                ShowTourInfo(existTour);
-
-                Messages.KeepCurrentValue.WriteWarning();
-
-                Messages.EnterTourName.WriteInput();
-                string? name = Console.ReadLine();
-
-                Messages.EnterDestination.WriteInput();
-                string? destination = Console.ReadLine();
-
-                Messages.EnterTourPrice.WriteInput();
-                string? priceInput = Console.ReadLine();
-
-                decimal price = existTour.Price;
-
-                if (!string.IsNullOrWhiteSpace(priceInput))
+                while (true)
                 {
-                    if (!ValidationHelper.IsValidDecimal(priceInput))
-                        throw new ValidationException(Messages.InvalidPriceFormat);
+                    int id = InputHelper.ReadPositiveInteger(
+                        Messages.EnterTourId,
+                        Messages.InvalidId);
 
-                    price = decimal.Parse(
-                        priceInput.Trim().Replace(',', '.'),
+                    try
+                    {
+                        existingTour = _tourService.GetById(id);
+                        break;
+                    }
+                    catch (NotFoundException ex)
+                    {
+                        ex.Message.WriteWarning();
+
+                        if (!InputHelper.ReadConfirmation(
+                            Messages.ConfirmRetry))
+                            return;
+                    }
+                }
+
+                ShowTourInfo(existingTour);
+
+                Messages.KeepCurrentValue.WriteInfo();
+
+                string name = existingTour.Name;
+                string destination = existingTour.Destination;
+                decimal price = existingTour.Price;
+                int capacity = existingTour.Capacity;
+                DateTime startDate = existingTour.StartDate;
+
+                // Name
+                while (true)
+                {
+                    Messages.EnterTourName.WriteInput();
+                    string? input = Console.ReadLine();
+
+                    if (input == null)
+                        throw new OperationCanceledException();
+
+                    if (string.IsNullOrWhiteSpace(input))
+                        break;
+
+                    if (ValidationHelper.IsValidTourName(input))
+                    {
+                        name = input.Trim();
+                        break;
+                    }
+
+                    Messages.InvalidTourName.WriteError();
+                }
+
+                // Destination
+                while (true)
+                {
+                    Messages.EnterDestination.WriteInput();
+                    string? input = Console.ReadLine();
+
+                    if (input == null)
+                        throw new OperationCanceledException();
+
+                    if (string.IsNullOrWhiteSpace(input))
+                        break;
+
+                    if (ValidationHelper.IsValidDestination(input))
+                    {
+                        destination = input.Trim();
+                        break;
+                    }
+
+                    Messages.InvalidDestination.WriteError();
+                }
+
+                // Price
+                while (true)
+                {
+                    Messages.EnterTourPrice.WriteInput();
+                    string? input = Console.ReadLine();
+
+                    if (input == null)
+                        throw new OperationCanceledException();
+
+                    if (string.IsNullOrWhiteSpace(input))
+                        break;
+
+                    if (!ValidationHelper.IsValidDecimal(input))
+                    {
+                        Messages.InvalidPriceFormat.WriteError();
+                        continue;
+                    }
+
+                    decimal newPrice = decimal.Parse(
+                        input.Trim().Replace(',', '.'),
                         CultureInfo.InvariantCulture);
+
+                    if (newPrice < ValidationConstants.MinTourPrice)
+                    {
+                        Messages.InvalidTourPrice.WriteError();
+                        continue;
+                    }
+
+                    price = newPrice;
+                    break;
                 }
 
-                Messages.EnterCapacity.WriteInput();
-                string? capacityInput = Console.ReadLine();
+                // Capacity
+                int bookedSeats = existingTour.Capacity -
+                    _tourService.GetAvailableSeats(existingTour.Id);
 
-                int capacity = existTour.Capacity;
-
-                if (!string.IsNullOrWhiteSpace(capacityInput))
+                while (true)
                 {
-                    if (!ValidationHelper.IsValidPositiveInteger(capacityInput))
-                        throw new ValidationException(Messages.InvalidCapacity);
+                    Messages.EnterCapacity.WriteInput();
+                    string? input = Console.ReadLine();
 
-                    capacity = int.Parse(capacityInput.Trim());
+                    if (input == null)
+                        throw new OperationCanceledException();
+
+                    if (string.IsNullOrWhiteSpace(input))
+                        break;
+
+                    if (!ValidationHelper.IsValidPositiveInteger(input))
+                    {
+                        Messages.InvalidCapacity.WriteError();
+                        continue;
+                    }
+
+                    int newCapacity = int.Parse(input.Trim());
+
+                    if (newCapacity < bookedSeats)
+                    {
+                        Messages.CapacityBelowBookedSeats.WriteError();
+                        continue;
+                    }
+
+                    capacity = newCapacity;
+                    break;
                 }
 
-                Messages.EnterTourStartDate.WriteInput();
-                string? dateInput = Console.ReadLine();
-
-                DateTime startDate = existTour.StartDate;
-
-                if (!string.IsNullOrWhiteSpace(dateInput))
+                // StartDate
+                while (true)
                 {
-                    if (!DateTime.TryParseExact(
-                        dateInput.Trim(),
-                        ValidationConstants.TourStartDateFormat,
-                        CultureInfo.InvariantCulture,
-                        DateTimeStyles.None,
-                        out startDate))
-                        throw new ValidationException(Messages.InvalidDateFormat);
+                    Messages.EnterTourStartDate.WriteInput();
+                    string? input = Console.ReadLine();
+
+                    if (input == null)
+                        throw new OperationCanceledException();
+
+                    if (!string.IsNullOrWhiteSpace(input))
+                    {
+                        if (!DateTime.TryParseExact(
+                            input.Trim(),
+                            ValidationConstants.TourStartDateFormat,
+                            CultureInfo.InvariantCulture,
+                            DateTimeStyles.None,
+                            out DateTime newStartDate))
+                        {
+                            Messages.InvalidDateFormat.WriteError();
+                            continue;
+                        }
+
+                        if (newStartDate != existingTour.StartDate &&
+                            newStartDate <= DateTime.Now)
+                        {
+                            Messages.InvalidTourStartDate.WriteError();
+                            continue;
+                        }
+
+                        startDate = newStartDate;
+                    }
+
+                    Tour updatedTour = new Tour
+                    {
+                        Name = name,
+                        Destination = destination,
+                        Price = price,
+                        Capacity = capacity,
+                        StartDate = startDate
+                    };
+
+                    try
+                    {
+                        _tourService.Update(
+                            existingTour.Id,
+                            updatedTour);
+
+                        Messages.TourUpdated.WriteSuccess();
+                        break;
+                    }
+                    catch (AlreadyExistsException ex)
+                    {
+                        ex.Message.WriteError();
+
+                        "Please select another start date.".WriteWarning();
+                    }
                 }
-
-                Tour tour = new Tour
-                {
-                    Name = string.IsNullOrWhiteSpace(name)
-                        ? existTour.Name : name,
-
-                    Destination = string.IsNullOrWhiteSpace(destination)
-                        ? existTour.Destination : destination,
-
-                    Price = price,
-                    Capacity = capacity,
-                    StartDate = startDate
-                };
-
-                _tourService.Update(id, tour);
-
-                Messages.TourUpdated.WriteSuccess();
             }
-            catch (ValidationException ex)
+            catch (OperationCanceledException)
             {
-                ex.Message.WriteError();
+                Messages.OperationCancelled.WriteWarning();
             }
             catch (NotFoundException ex)
             {
                 ex.Message.WriteWarning();
             }
-            catch (AlreadyExistsException ex)
+            catch (ValidationException ex)
             {
                 ex.Message.WriteError();
             }
@@ -328,21 +490,40 @@ namespace TourBooking.Controller
         {
             try
             {
-                Messages.EnterTourKeyword.WriteInput();
-                string? keyword = Console.ReadLine();
-
-                var tours = _tourService.SearchTours(keyword);
-
-                Messages.TourListTitle.WriteTitle();
-
-                foreach (var tour in tours)
+                while (true)
                 {
-                    ShowTourInfo(tour);
+                    Messages.EnterTourKeyword.WriteInput();
+                    string? keyword = Console.ReadLine();
+
+                    if (keyword == null)
+                        throw new OperationCanceledException();
+
+                    try
+                    {
+                        var tours = _tourService.SearchTours(keyword);
+
+                        Messages.TourListTitle.WriteTitle();
+
+                        foreach (var tour in tours)
+                        {
+                            ShowTourInfo(tour);
+                        }
+
+                        return;
+                    }
+                    catch (NotFoundException ex)
+                    {
+                        ex.Message.WriteWarning();
+
+                        if (!InputHelper.ReadConfirmation(
+                            Messages.ConfirmRetry))
+                            return;
+                    }
                 }
             }
-            catch (NotFoundException ex)
+            catch (OperationCanceledException)
             {
-                ex.Message.WriteWarning();
+                Messages.OperationCancelled.WriteWarning();
             }
             catch (Exception)
             {
@@ -358,78 +539,158 @@ namespace TourBooking.Controller
                 Messages.EnterFilterTourName.WriteInput();
                 string? name = Console.ReadLine();
 
-                Messages.EnterMinPrice.WriteInput();
-                string? minPriceInput = Console.ReadLine();
+                if (name == null)
+                    throw new OperationCanceledException();
 
                 decimal? minPrice = null;
-
-                if (!string.IsNullOrWhiteSpace(minPriceInput))
-                {
-                    if (!ValidationHelper.IsValidDecimal(minPriceInput))
-                        throw new ValidationException(Messages.InvalidPriceFormat);
-
-                    minPrice = decimal.Parse(
-                        minPriceInput.Trim().Replace(',', '.'),
-                        CultureInfo.InvariantCulture);
-                }
-
-                Messages.EnterMaxPrice.WriteInput();
-                string? maxPriceInput = Console.ReadLine();
-
                 decimal? maxPrice = null;
 
-                if (!string.IsNullOrWhiteSpace(maxPriceInput))
+                // Minimum price
+                while (true)
                 {
-                    if (!ValidationHelper.IsValidDecimal(maxPriceInput))
-                        throw new ValidationException(Messages.InvalidPriceFormat);
+                    Messages.EnterMinPrice.WriteInput();
+                    string? input = Console.ReadLine();
 
-                    maxPrice = decimal.Parse(
-                        maxPriceInput.Trim().Replace(',', '.'),
+                    if (input == null)
+                        throw new OperationCanceledException();
+
+                    if (string.IsNullOrWhiteSpace(input))
+                        break;
+
+                    if (!ValidationHelper.IsValidDecimal(input))
+                    {
+                        Messages.InvalidPriceFormat.WriteError();
+                        continue;
+                    }
+
+                    minPrice = decimal.Parse(
+                        input.Trim().Replace(',', '.'),
                         CultureInfo.InvariantCulture);
+
+                    break;
                 }
 
-                Messages.EnterSortBy.WriteInput();
-
-                "1. Name".WriteInfo();
-                "2. Destination".WriteInfo();
-                "3. Price".WriteInfo();
-                "4. Capacity".WriteInfo();
-                "5. StartDate".WriteInfo();
-                "6. CreatedAt".WriteInfo();
-
-                "Press Enter for default sorting.".WriteInfo();
-
-                string? sortBy = Console.ReadLine()?.Trim().ToLower();
-
-                switch (sortBy)
+                // Maximum price
+                while (true)
                 {
-                    case "1":
-                        sortBy = "name";
+                    Messages.EnterMaxPrice.WriteInput();
+                    string? input = Console.ReadLine();
+
+                    if (input == null)
+                        throw new OperationCanceledException();
+
+                    if (string.IsNullOrWhiteSpace(input))
                         break;
 
-                    case "2":
-                        sortBy = "destination";
-                        break;
+                    if (!ValidationHelper.IsValidDecimal(input))
+                    {
+                        Messages.InvalidPriceFormat.WriteError();
+                        continue;
+                    }
 
-                    case "3":
-                        sortBy = "price";
-                        break;
+                    decimal value = decimal.Parse(
+                        input.Trim().Replace(',', '.'),
+                        CultureInfo.InvariantCulture);
 
-                    case "4":
-                        sortBy = "capacity";
-                        break;
+                    if (minPrice.HasValue && value < minPrice.Value)
+                    {
+                        Messages.InvalidPriceRange.WriteError();
+                        continue;
+                    }
 
-                    case "5":
-                        sortBy = "startdate";
-                        break;
-
-                    case "6":
-                        sortBy = "createdat";
-                        break;
+                    maxPrice = value;
+                    break;
                 }
 
-                Messages.EnterSortDirection.WriteInput();
-                string? sortDirection = Console.ReadLine();
+                // Sort property
+                string sortBy;
+
+                while (true)
+                {
+                    Messages.EnterSortBy.WriteInput();
+
+                    "1. Name".WriteInfo();
+                    "2. Destination".WriteInfo();
+                    "3. Price".WriteInfo();
+                    "4. Capacity".WriteInfo();
+                    "5. StartDate".WriteInfo();
+                    "6. CreatedAt".WriteInfo();
+
+                    string? input = Console.ReadLine();
+
+                    if (input == null)
+                        throw new OperationCanceledException();
+
+                    input = input.Trim().ToLowerInvariant();
+
+                    switch (input)
+                    {
+                        case "1":
+                        case "name":
+                            sortBy = "name";
+                            break;
+
+                        case "2":
+                        case "destination":
+                            sortBy = "destination";
+                            break;
+
+                        case "3":
+                        case "price":
+                            sortBy = "price";
+                            break;
+
+                        case "4":
+                        case "capacity":
+                            sortBy = "capacity";
+                            break;
+
+                        case "5":
+                        case "startdate":
+                            sortBy = "startdate";
+                            break;
+
+                        case "":
+                        case "6":
+                        case "createdat":
+                            sortBy = "createdat";
+                            break;
+
+                        default:
+                            Messages.InvalidSortBy.WriteError();
+                            continue;
+                    }
+
+                    break;
+                }
+
+                // Sort direction
+                string sortDirection;
+
+                while (true)
+                {
+                    Messages.EnterSortDirection.WriteInput();
+                    string? input = Console.ReadLine();
+
+                    if (input == null)
+                        throw new OperationCanceledException();
+
+                    input = input.Trim().ToUpperInvariant();
+
+                    if (input == "1" || input == "ASC")
+                    {
+                        sortDirection = ValidationConstants.Ascending;
+                        break;
+                    }
+
+                    if (input == "2" || input == "DESC" || input == "")
+                    {
+                        sortDirection = ValidationConstants.Descending;
+                        break;
+                    }
+
+                    Messages.InvalidSortDirection.WriteError();
+                }
 
                 var tours = _tourService.FilterTours(
                     name,
@@ -444,6 +705,10 @@ namespace TourBooking.Controller
                 {
                     ShowTourInfo(tour);
                 }
+            }
+            catch (OperationCanceledException)
+            {
+                Messages.OperationCancelled.WriteWarning();
             }
             catch (ValidationException ex)
             {
@@ -463,44 +728,59 @@ namespace TourBooking.Controller
         {
             try
             {
-                Messages.EnterTourId.WriteInput();
-                string? idInput = Console.ReadLine();
-
-                if (!ValidationHelper.IsValidPositiveInteger(idInput))
-                    throw new ValidationException(Messages.InvalidId);
-
-                int id = int.Parse(idInput!.Trim());
-
-                var tour = _tourService.GetById(id);
-
-                int availableSeats = _tourService.GetAvailableSeats(id);
-
-                int bookedSeats = tour.Capacity - availableSeats;
-
-                $"Tour: {tour.Name}".WriteInfo();
-
-                $"Capacity: {tour.Capacity}".WriteInfo();
-
-                $"{Messages.BookedSeats} {bookedSeats}".WriteInfo();
-
-                if (availableSeats == 0)
+                while (true)
                 {
-                    $"{Messages.AvailableSeats} {availableSeats}"
-                        .WriteWarning();
+                    int id = InputHelper.ReadPositiveInteger(
+                        Messages.EnterTourId,
+                        Messages.InvalidId);
+
+                    try
+                    {
+                        var tour = _tourService.GetById(id);
+
+                        int availableSeats =
+                            _tourService.GetAvailableSeats(id);
+
+                        int bookedSeats =
+                            tour.Capacity - availableSeats;
+
+                        $"Tour: {tour.Name}".WriteInfo();
+
+                        $"Capacity: {tour.Capacity}".WriteInfo();
+
+                        $"{Messages.BookedSeats} {bookedSeats}"
+                            .WriteInfo();
+
+                        if (availableSeats == 0)
+                        {
+                            $"{Messages.AvailableSeats} {availableSeats}"
+                                .WriteWarning();
+                        }
+                        else
+                        {
+                            $"{Messages.AvailableSeats} {availableSeats}"
+                                .WriteSuccess();
+                        }
+
+                        return;
+                    }
+                    catch (NotFoundException ex)
+                    {
+                        ex.Message.WriteWarning();
+
+                        if (!InputHelper.ReadConfirmation(
+                            Messages.ConfirmRetry))
+                            return;
+                    }
                 }
-                else
-                {
-                    $"{Messages.AvailableSeats} {availableSeats}"
-                        .WriteSuccess();
-                }
+            }
+            catch (OperationCanceledException)
+            {
+                Messages.OperationCancelled.WriteWarning();
             }
             catch (ValidationException ex)
             {
                 ex.Message.WriteError();
-            }
-            catch (NotFoundException ex)
-            {
-                ex.Message.WriteWarning();
             }
             catch (Exception)
             {
@@ -512,13 +792,9 @@ namespace TourBooking.Controller
         {
             try
             {
-                Messages.EnterTopCount.WriteInput();
-                string? topCountInput = Console.ReadLine();
-
-                if (!ValidationHelper.IsValidPositiveInteger(topCountInput))
-                    throw new ValidationException(Messages.InvalidTopCount);
-
-                int topCount = int.Parse(topCountInput!.Trim());
+                int topCount = InputHelper.ReadPositiveInteger(
+                    Messages.EnterTopCount,
+                    Messages.InvalidTopCount);
 
                 var tours = _tourService.GetMostBookedTours(topCount);
 
@@ -531,7 +807,8 @@ namespace TourBooking.Controller
                     int availableSeats =
                         _tourService.GetAvailableSeats(tour.Id);
 
-                    int bookedSeats = tour.Capacity - availableSeats;
+                    int bookedSeats =
+                        tour.Capacity - availableSeats;
 
                     $"Rank: {rank}".WriteTitle();
 
@@ -541,18 +818,25 @@ namespace TourBooking.Controller
 
                     $"Destination: {tour.Destination}".WriteInfo();
 
-                    $"Price: {tour.Price:F2} {Messages.Currency}".WriteInfo();
+                    $"Price: {tour.Price:F2} {Messages.Currency}"
+                        .WriteInfo();
 
                     $"Capacity: {tour.Capacity}".WriteInfo();
 
-                    $"{Messages.BookedSeats} {bookedSeats}".WriteSuccess();
+                    $"{Messages.BookedSeats} {bookedSeats}"
+                        .WriteSuccess();
 
-                    $"{Messages.AvailableSeats} {availableSeats}".WriteInfo();
+                    $"{Messages.AvailableSeats} {availableSeats}"
+                        .WriteInfo();
 
-                    Console.WriteLine("----------------------------------------");
+                    "----------------------------------------".WriteInfo();
 
                     rank++;
                 }
+            }
+            catch (OperationCanceledException)
+            {
+                Messages.OperationCancelled.WriteWarning();
             }
             catch (ValidationException ex)
             {

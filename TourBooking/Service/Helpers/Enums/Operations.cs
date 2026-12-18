@@ -2,7 +2,7 @@
 
 namespace Service.Helpers.Enums
 {
-    internal enum Operations
+    public enum Operations
     {
         Exit = 0,
 
