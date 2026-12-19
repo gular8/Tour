@@ -1,6 +1,4 @@
-﻿
-
-using Domain.Enums;
+﻿using Domain.Enums;
 using Domain.Models;
 using Repository.Repositories;
 using Repository.Repositories.IRepositories;
@@ -15,46 +13,40 @@ namespace Service.Services
     {
         private readonly ITourRepository _tourRepository;
         private readonly IBookingRepository _bookingRepository;
+
         public TourService()
         {
             _tourRepository = new TourRepository();
             _bookingRepository = new BookingRepository();
         }
+
+
+        // ================= CREATE =================
+
         public void Create(Tour tour)
         {
             if (tour == null)
                 throw new ValidationException(Messages.NullTour);
 
-            if (string.IsNullOrWhiteSpace(tour.Name))
-                throw new ValidationException(Messages.EmptyTourName);
+            ValidationHelper.ValidateTourName(tour.Name);
 
-            if (!ValidationHelper.IsValidTourName(tour.Name))
-                throw new ValidationException(Messages.InvalidTourName);
+            ValidationHelper.ValidateDestination(tour.Destination);
 
-            if (string.IsNullOrWhiteSpace(tour.Destination))
-                throw new ValidationException(Messages.EmptyDestination);
+            ValidateTourPrice(tour.Price);
 
-            if (!ValidationHelper.IsValidDestination(tour.Destination))
-                throw new ValidationException(Messages.InvalidDestination);
-
-            if (tour.Price < ValidationConstants.MinTourPrice)
-                throw new ValidationException(Messages.InvalidTourPrice);
-
-            if (decimal.Round(tour.Price, ValidationConstants.PriceDecimalPlaces) != tour.Price)
-                throw new ValidationException(Messages.InvalidPriceFormat);
-
-            if (tour.Capacity < ValidationConstants.MinCapacity)
-                throw new ValidationException(Messages.InvalidCapacity);
+            ValidateCapacity(tour.Capacity);
 
             if (tour.StartDate <= DateTime.Now)
-                throw new ValidationException(Messages.InvalidTourStartDate);
+                throw new ValidationException(
+                    Messages.InvalidTourStartDate);
 
-            tour.Name = tour.Name.Trim(' ');
-            tour.Destination = tour.Destination.Trim(' ');
+            tour.Name = tour.Name.Trim();
+            tour.Destination = tour.Destination.Trim();
 
             bool isExist = _tourRepository.GetAll().Any(t =>
-            t.Name.Trim(' ').ToLower() == tour.Name.ToLower() &&
-            t.StartDate.Date == tour.StartDate.Date);
+                t.Name.Trim().ToLowerInvariant() ==
+                tour.Name.ToLowerInvariant() &&
+                t.StartDate.Date == tour.StartDate.Date);
 
             if (isExist)
                 throw new AlreadyExistsException(Messages.TourAlreadyExists);
@@ -62,11 +54,15 @@ namespace Service.Services
             _tourRepository.Add(tour);
         }
 
+
+        // ================= DELETE =================
+
         public void Delete(int? id)
         {
             var tour = GetById(id);
 
-            bool hasBookings = _bookingRepository.GetAll().Any(b => b.TourId == tour.Id);
+            bool hasBookings = _bookingRepository.GetAll()
+                .Any(b => b.TourId == tour.Id);
 
             if (hasBookings)
                 throw new OperationNotAllowedException(Messages.TourHasBookings);
@@ -74,30 +70,30 @@ namespace Service.Services
             _tourRepository.Delete(tour);
         }
 
-        public List<Tour> FilterTours(string? name,decimal? minPrice,decimal? maxPrice,string? sortBy,string? sortDirection)
+
+        // ================= FILTER TOURS =================
+
+        public List<Tour> FilterTours(
+            string? name,
+            decimal? minPrice,
+            decimal? maxPrice,
+            string? sortBy,
+            string? sortDirection)
         {
-            if (minPrice.HasValue && minPrice.Value < 0)
-                throw new ValidationException(Messages.InvalidFilterPrice);
+            if (minPrice.HasValue)
+                ValidateFilterPrice(minPrice.Value);
 
-            if (maxPrice.HasValue && maxPrice.Value < 0)
-                throw new ValidationException(Messages.InvalidFilterPrice);
-
-            if (minPrice.HasValue &&
-                decimal.Round(minPrice.Value,
-                ValidationConstants.PriceDecimalPlaces) != minPrice.Value)
-                throw new ValidationException(Messages.InvalidPriceFormat);
-
-            if (maxPrice.HasValue &&
-                decimal.Round(maxPrice.Value,
-                ValidationConstants.PriceDecimalPlaces) != maxPrice.Value)
-                throw new ValidationException(Messages.InvalidPriceFormat);
+            if (maxPrice.HasValue)
+                ValidateFilterPrice(maxPrice.Value);
 
             if (minPrice.HasValue && maxPrice.HasValue &&
                 minPrice.Value > maxPrice.Value)
-                throw new ValidationException(Messages.InvalidPriceRange);
+                throw new ValidationException(
+                    Messages.InvalidPriceRange);
 
-            sortBy = sortBy?.Trim().ToLower();
-            sortDirection = sortDirection?.Trim().ToUpper();
+            sortBy = sortBy?.Trim().ToLowerInvariant();
+
+            sortDirection = sortDirection?.Trim().ToUpperInvariant();
 
             if (string.IsNullOrWhiteSpace(sortBy))
                 sortBy = "createdat";
@@ -113,7 +109,8 @@ namespace Service.Services
 
             if (sortDirection != ValidationConstants.Ascending &&
                 sortDirection != ValidationConstants.Descending)
-                throw new ValidationException(Messages.InvalidSortDirection);
+                throw new ValidationException(
+                    Messages.InvalidSortDirection);
 
             if (sortBy != "name" &&
                 sortBy != "destination" &&
@@ -121,26 +118,28 @@ namespace Service.Services
                 sortBy != "capacity" &&
                 sortBy != "startdate" &&
                 sortBy != "createdat")
-                throw new ValidationException(Messages.InvalidSortBy);
+                throw new ValidationException(
+                    Messages.InvalidSortBy);
 
             var tours = _tourRepository.GetAll().AsEnumerable();
 
             if (!string.IsNullOrWhiteSpace(name))
             {
-                name = name.Trim().ToLower();
+                name = name.Trim().ToLowerInvariant();
 
                 tours = tours.Where(t =>
-                    t.Name.ToLower().Contains(name));
+                    t.Name.ToLowerInvariant().Contains(name));
             }
 
             if (minPrice.HasValue)
-                tours = tours.Where(t => t.Price >= minPrice.Value);
+                tours = tours.Where(t =>
+                    t.Price >= minPrice.Value);
 
             if (maxPrice.HasValue)
-                tours = tours.Where(t => t.Price <= maxPrice.Value);
+                tours = tours.Where(t =>
+                    t.Price <= maxPrice.Value);
 
-            bool isAscending =
-                sortDirection == ValidationConstants.Ascending;
+            bool isAscending = sortDirection == ValidationConstants.Ascending;
 
             switch (sortBy)
             {
@@ -189,6 +188,9 @@ namespace Service.Services
             return result;
         }
 
+
+        // ================= GET ALL =================
+
         public List<Tour> GetAll()
         {
             var tours = _tourRepository.GetAll()
@@ -197,10 +199,14 @@ namespace Service.Services
                 .ToList();
 
             if (!tours.Any())
-                throw new NotFoundException(Messages.EmptyTourList);
+                throw new NotFoundException(
+                    Messages.EmptyTourList);
 
             return tours;
         }
+
+
+        // ================= GET AVAILABLE SEATS =================
 
         public int GetAvailableSeats(int? tourId)
         {
@@ -216,10 +222,12 @@ namespace Service.Services
             return availableSeats;
         }
 
+
+        // ================= GET BY ID =================
+
         public Tour GetById(int? id)
         {
-            if (!ValidationHelper.IsValidId(id))
-                throw new ValidationException(Messages.InvalidId);
+            ValidationHelper.ValidateId(id);
 
             var tour = _tourRepository.GetById(id.GetValueOrDefault());
 
@@ -229,10 +237,21 @@ namespace Service.Services
             return tour;
         }
 
+
+        // ================= GET MOST BOOKED TOURS =================
+
         public List<Tour> GetMostBookedTours(int? topCount)
         {
-            if (!topCount.HasValue ||
-                topCount.Value < ValidationConstants.MinTopCount)
+            if (!topCount.HasValue)
+                throw new ValidationException(Messages.InvalidTopCount);
+
+            if (topCount.Value < 0)
+                throw new ValidationException(Messages.NegativeNumberNotAllowed);
+
+            if (topCount.Value == 0)
+                throw new ValidationException(Messages.ZeroNotAllowed);
+
+            if (topCount.Value < ValidationConstants.MinTopCount)
                 throw new ValidationException(Messages.InvalidTopCount);
 
             var tours = GetAll();
@@ -245,6 +264,7 @@ namespace Service.Services
                 .Select(t => new
                 {
                     Tour = t,
+
                     BookedSeats = activeBookings
                         .Where(b => b.TourId == t.Id)
                         .Sum(b => b.SeatCount)
@@ -263,16 +283,20 @@ namespace Service.Services
             return result;
         }
 
+
+        // ================= SEARCH TOURS =================
+
         public List<Tour> SearchTours(string? keyword)
         {
             if (string.IsNullOrWhiteSpace(keyword))
                 return GetAll();
 
-            keyword = keyword.Trim().ToLower();
+            keyword = keyword.Trim().ToLowerInvariant();
 
             var tours = _tourRepository.GetAll()
-                .Where(t => t.Name.ToLower().Contains(keyword) ||
-                            t.Destination.ToLower().Contains(keyword))
+                .Where(t =>
+                    t.Name.ToLowerInvariant().Contains(keyword) ||
+                    t.Destination.ToLowerInvariant().Contains(keyword))
                 .OrderByDescending(t => t.CreatedAt)
                 .ThenByDescending(t => t.Id)
                 .ToList();
@@ -283,6 +307,9 @@ namespace Service.Services
             return tours;
         }
 
+
+        // ================= UPDATE =================
+
         public void Update(int? id, Tour tour)
         {
             var existTour = GetById(id);
@@ -290,38 +317,27 @@ namespace Service.Services
             if (tour == null)
                 throw new ValidationException(Messages.NullTour);
 
-            if (string.IsNullOrWhiteSpace(tour.Name))
-                throw new ValidationException(Messages.EmptyTourName);
+            ValidationHelper.ValidateTourName(tour.Name);
 
-            if (!ValidationHelper.IsValidTourName(tour.Name))
-                throw new ValidationException(Messages.InvalidTourName);
+            ValidationHelper.ValidateDestination(tour.Destination);
 
-            if (string.IsNullOrWhiteSpace(tour.Destination))
-                throw new ValidationException(Messages.EmptyDestination);
+            ValidateTourPrice(tour.Price);
 
-            if (!ValidationHelper.IsValidDestination(tour.Destination))
-                throw new ValidationException(Messages.InvalidDestination);
+            ValidateCapacity(tour.Capacity);
 
-            if (tour.Price < ValidationConstants.MinTourPrice)
-                throw new ValidationException(Messages.InvalidTourPrice);
+            if (tour.StartDate != existTour.StartDate && tour.StartDate <= DateTime.Now)
+                throw new ValidationException(
+                    Messages.InvalidTourStartDate);
 
-            if (decimal.Round(tour.Price, ValidationConstants.PriceDecimalPlaces) != tour.Price)
-                throw new ValidationException(Messages.InvalidPriceFormat);
+            string name = tour.Name.Trim();
 
-            if (tour.Capacity < ValidationConstants.MinCapacity)
-                throw new ValidationException(Messages.InvalidCapacity);
-
-            if (tour.StartDate != existTour.StartDate &&
-                tour.StartDate <= DateTime.Now)
-                throw new ValidationException(Messages.InvalidTourStartDate);
-
-            string name = tour.Name.Trim(' ');
-            string destination = tour.Destination.Trim(' ');
+            string destination = tour.Destination.Trim();
 
             bool isExist = _tourRepository.GetAll().Any(t =>
-            t.Id != existTour.Id &&
-            t.Name.Trim(' ').ToLower() == name.ToLower() &&
-            t.StartDate.Date == tour.StartDate.Date);
+                t.Id != existTour.Id &&
+                t.Name.Trim().ToLowerInvariant() ==
+                name.ToLowerInvariant() &&
+                t.StartDate.Date == tour.StartDate.Date);
 
             if (isExist)
                 throw new AlreadyExistsException(Messages.TourAlreadyExists);
@@ -342,6 +358,50 @@ namespace Service.Services
             existTour.UpdatedAt = DateTime.Now;
 
             _tourRepository.Update(existTour);
+        }
+
+
+        // ================= PRIVATE VALIDATION METHODS =================
+
+        private static void ValidateTourPrice(decimal price)
+        {
+            if (price < 0)
+                throw new ValidationException(Messages.NegativeNumberNotAllowed);
+
+            if (price == 0)
+                throw new ValidationException(Messages.ZeroNotAllowed);
+
+            if (price < ValidationConstants.MinTourPrice)
+                throw new ValidationException(Messages.InvalidTourPrice);
+
+            if (decimal.Round(
+                price,
+                ValidationConstants.PriceDecimalPlaces) != price)
+                throw new ValidationException(Messages.PriceTooManyDecimalPlaces);
+        }
+
+
+        private static void ValidateCapacity(int capacity)
+        {
+            if (capacity < 0)
+                throw new ValidationException(Messages.NegativeNumberNotAllowed);
+
+            if (capacity == 0)
+                throw new ValidationException(Messages.ZeroNotAllowed);
+
+            if (capacity < ValidationConstants.MinCapacity)
+                throw new ValidationException(Messages.InvalidCapacity);
+        }
+
+
+        private static void ValidateFilterPrice(decimal price)
+        {
+            if (price < 0)
+                throw new ValidationException(
+                    Messages.NegativeNumberNotAllowed);
+
+            if (decimal.Round(price,ValidationConstants.PriceDecimalPlaces) != price)
+                throw new ValidationException(Messages.PriceTooManyDecimalPlaces);
         }
     }
 }
