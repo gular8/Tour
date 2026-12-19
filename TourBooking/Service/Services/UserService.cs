@@ -18,36 +18,28 @@ namespace Service.Services
             _userRepository = new UserRepository();
         }
 
+
+        // ================= REGISTER =================
+
         public void Register(
             string? fullName,
             string? email,
             string? password,
             string? confirmPassword)
         {
-            if (string.IsNullOrWhiteSpace(fullName))
-                throw new ValidationException(Messages.EmptyFullName);
+            ValidationHelper.ValidateFullName(fullName);
 
-            fullName = fullName.Trim();
+            fullName = fullName!.Trim();
 
-            if (!ValidationHelper.IsValidFullName(fullName))
-                throw new ValidationException(Messages.InvalidFullName);
+            ValidationHelper.ValidateEmail(email);
 
-            if (string.IsNullOrWhiteSpace(email))
-                throw new ValidationException(Messages.EmptyEmail);
-
-            email = email.Trim().ToLowerInvariant();
-
-            if (!ValidationHelper.IsValidEmail(email))
-                throw new ValidationException(Messages.InvalidEmail);
+            email = email!.Trim().ToLowerInvariant();
 
             if (IsEmailTaken(email))
-                throw new AlreadyExistsException(Messages.EmailAlreadyExists);
+                throw new AlreadyExistsException(
+                    Messages.EmailAlreadyExists);
 
-            if (string.IsNullOrWhiteSpace(password))
-                throw new ValidationException(Messages.EmptyPassword);
-
-            if (!ValidationHelper.IsValidPassword(password))
-                throw new ValidationException(Messages.InvalidPassword);
+            ValidationHelper.ValidatePassword(password);
 
             if (string.IsNullOrWhiteSpace(confirmPassword))
                 throw new ValidationException(
@@ -61,20 +53,22 @@ namespace Service.Services
             {
                 FullName = fullName,
                 Email = email,
-                PasswordHash = PasswordHelper.HashPassword(password)
+                PasswordHash = PasswordHelper.HashPassword(password!)
             };
 
             _userRepository.Add(user);
         }
 
+
+        // ================= LOGIN =================
+
         public void Login(string? email, string? password)
         {
-            if (string.IsNullOrWhiteSpace(email) ||
-                string.IsNullOrWhiteSpace(password))
-                throw new AuthenticationException(
-                    Messages.InvalidCredentials);
+            ValidationHelper.ValidateEmail(email);
 
-            email = email.Trim().ToLowerInvariant();
+            email = email!.Trim().ToLowerInvariant();
+
+            ValidationHelper.ValidatePassword(password);
 
             var user = _userRepository.GetAll()
                 .FirstOrDefault(u =>
@@ -86,19 +80,23 @@ namespace Service.Services
 
             bool isPasswordCorrect =
                 PasswordHelper.VerifyPassword(
-                    password, user.PasswordHash);
+                    password!, user.PasswordHash);
 
             if (!isPasswordCorrect)
                 throw new AuthenticationException(
                     Messages.InvalidCredentials);
         }
 
+
+        // ================= EMAIL UNIQUENESS =================
+
         public bool IsEmailTaken(string email)
         {
             email = email.Trim().ToLowerInvariant();
 
             return _userRepository.GetAll()
-                .Any(u => u.Email.Trim().ToLowerInvariant() == email);
+                .Any(u =>
+                    u.Email.Trim().ToLowerInvariant() == email);
         }
     }
 }
