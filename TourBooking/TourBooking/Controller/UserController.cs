@@ -17,42 +17,25 @@ namespace TourBooking.Controller
             _userService = new UserService();
         }
 
+
+        // ================= REGISTER =================
+
         public void Register()
         {
             try
             {
                 Messages.RegistrationTitle.WriteTitle();
 
-                string fullName;
-                string email;
-                string password;
-                string confirmPassword;
-
                 // FullName validation
+                string fullName = InputHelper.ReadValidatedString(Messages.EnterFullName,ValidationHelper.ValidateFullName);
+
+                // Email validation and uniqueness
+                string email;
+
                 while (true)
                 {
-                    fullName = InputHelper.ReadRequiredString(
-                        Messages.EnterFullName,
-                        Messages.EmptyFullName);
-
-                    if (ValidationHelper.IsValidFullName(fullName))
-                        break;
-
-                    Messages.InvalidFullName.WriteError();
-                }
-
-                // Email validation
-                while (true)
-                {
-                    email = InputHelper.ReadRequiredString(
-                        Messages.EnterEmail,
-                        Messages.EmptyEmail);
-
-                    if (!ValidationHelper.IsValidEmail(email))
-                    {
-                        Messages.InvalidEmail.WriteError();
-                        continue;
-                    }
+                    email = InputHelper.ReadValidatedString(Messages.EnterEmail,
+                        ValidationHelper.ValidateEmail);
 
                     if (_userService.IsEmailTaken(email))
                     {
@@ -64,24 +47,14 @@ namespace TourBooking.Controller
                 }
 
                 // Password validation
-                while (true)
-                {
-                    password = InputHelper.ReadPassword(
-                        Messages.EnterPassword,
-                        Messages.EmptyPassword);
-
-                    if (ValidationHelper.IsValidPassword(password))
-                        break;
-
-                    Messages.InvalidPassword.WriteError();
-                }
+                string password = InputHelper.ReadValidatedPassword(Messages.EnterPassword);
 
                 // ConfirmPassword validation
+                string confirmPassword;
+
                 while (true)
                 {
-                    confirmPassword = InputHelper.ReadPassword(
-                        Messages.EnterConfirmPassword,
-                        Messages.EmptyConfirmPassword);
+                    confirmPassword = InputHelper.ReadPassword(Messages.EnterConfirmPassword,Messages.EmptyConfirmPassword);
 
                     if (password == confirmPassword)
                         break;
@@ -115,6 +88,9 @@ namespace TourBooking.Controller
             }
         }
 
+
+        // ================= LOGIN =================
+
         public bool Login()
         {
             try
@@ -123,13 +99,12 @@ namespace TourBooking.Controller
 
                 while (true)
                 {
-                    string email = InputHelper.ReadRequiredString(
-                        Messages.EnterEmail,
-                        Messages.InvalidCredentials);
+                    // Email validation
+                    string email = InputHelper.ReadValidatedString(Messages.EnterEmail,
+                        ValidationHelper.ValidateEmail);
 
-                    string password = InputHelper.ReadPassword(
-                        Messages.EnterPassword,
-                        Messages.InvalidCredentials);
+                    // Password validation
+                    string password = InputHelper.ReadValidatedPassword(Messages.EnterPassword);
 
                     try
                     {
@@ -143,8 +118,7 @@ namespace TourBooking.Controller
                     {
                         ex.Message.WriteError();
 
-                        if (!InputHelper.ReadConfirmation(
-                            Messages.ConfirmLoginRetry))
+                        if (!InputHelper.ReadConfirmation(Messages.ConfirmLoginRetry))
                         {
                             return false;
                         }
@@ -154,11 +128,19 @@ namespace TourBooking.Controller
             catch (OperationCanceledException)
             {
                 Messages.OperationCancelled.WriteWarning();
+
+                return false;
+            }
+            catch (ValidationException ex)
+            {
+                ex.Message.WriteError();
+
                 return false;
             }
             catch (Exception)
             {
                 Messages.UnexpectedError.WriteError();
+
                 return false;
             }
         }
