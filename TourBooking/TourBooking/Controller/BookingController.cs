@@ -6,7 +6,6 @@ using Service.Helpers.Constants;
 using Service.Helpers.Exceptions;
 using Service.Helpers.Extensions;
 using Service.Helpers.Validations;
-using System.Globalization;
 using Service.Helpers.Inputs;
 using Service.Helpers.Visualizations;
 
@@ -22,6 +21,9 @@ namespace TourBooking.Controller
             _bookingService = new BookingService();
             _tourService = new TourService();
         }
+
+
+        // ================= SHOW BOOKING INFO =================
 
         private void ShowBookingInfo(Booking booking)
         {
@@ -56,14 +58,16 @@ namespace TourBooking.Controller
             Console.WriteLine("----------------------------------------");
         }
 
-        // Methods
+
+        // ================= CREATE BOOKING =================
 
         public void CreateBooking()
         {
             try
             {
                 var availableTours = _tourService.GetAll()
-                    .Where(t => t.StartDate > DateTime.Now &&
+                    .Where(t =>
+                        t.StartDate > DateTime.Now &&
                         _tourService.GetAvailableSeats(t.Id) > 0)
                     .ToList();
 
@@ -95,7 +99,9 @@ namespace TourBooking.Controller
 
                 Tour selectedTour;
 
+
                 // TourId validation
+
                 while (true)
                 {
                     int tourId = InputHelper.ReadPositiveInteger(
@@ -109,59 +115,63 @@ namespace TourBooking.Controller
                         if (selectedTour.StartDate <= DateTime.Now)
                         {
                             Messages.TourAlreadyStarted.WriteError();
-                            continue;
                         }
-
-                        if (_tourService.GetAvailableSeats(tourId) <= 0)
+                        else if (_tourService.GetAvailableSeats(tourId) <= 0)
                         {
                             Messages.InsufficientSeats.WriteError();
-                            continue;
                         }
-
-                        break;
+                        else
+                        {
+                            break;
+                        }
                     }
                     catch (NotFoundException ex)
                     {
                         ex.Message.WriteWarning();
+                    }
 
-                        if (!InputHelper.ReadConfirmation(
-                            Messages.ConfirmRetry))
-                            return;
+                    if (!InputHelper.ReadConfirmation(
+                        Messages.ConfirmRetry))
+                    {
+                        return;
                     }
                 }
 
-             
+
+                // Seat map
+
                 SeatMapHelper.ShowSeatMap(
-                selectedTour.Name,
-                selectedTour.Capacity,
-                _tourService.GetAvailableSeats(selectedTour.Id));
+                    selectedTour.Name,
+                    selectedTour.Capacity,
+                    _tourService.GetAvailableSeats(selectedTour.Id));
 
 
                 // CustomerName validation
 
-                string customerName;
-
-                while (true)
-                {
-                    customerName = InputHelper.ReadRequiredString(
+                string customerName =
+                    InputHelper.ReadValidatedString(
                         Messages.EnterCustomerName,
-                        Messages.EmptyCustomerName);
+                        ValidationHelper.ValidateCustomerName);
 
-                    if (ValidationHelper.IsValidFullName(customerName))
-                        break;
-
-                    Messages.InvalidCustomerName.WriteError();
-                }
 
                 // SeatCount validation
+
                 while (true)
                 {
-                    int seatCount = InputHelper.ReadPositiveInteger(
-                        Messages.EnterSeatCount,
-                        Messages.InvalidSeatCount);
-
                     int availableSeats =
-                        _tourService.GetAvailableSeats(selectedTour.Id);
+                        _tourService.GetAvailableSeats(
+                            selectedTour.Id);
+
+                    if (availableSeats <= 0)
+                    {
+                        Messages.InsufficientSeats.WriteError();
+                        return;
+                    }
+
+                    int seatCount =
+                        InputHelper.ReadPositiveInteger(
+                            Messages.EnterSeatCount,
+                            Messages.InvalidSeatCount);
 
                     if (seatCount > availableSeats)
                     {
@@ -195,7 +205,14 @@ namespace TourBooking.Controller
                     {
                         ex.Message.WriteError();
 
-                        if (_tourService.GetAvailableSeats(selectedTour.Id) <= 0)
+                        int remainingSeats =
+                            _tourService.GetAvailableSeats(
+                                selectedTour.Id);
+
+                        $"{Messages.AvailableSeats} {remainingSeats}"
+                            .WriteWarning();
+
+                        if (remainingSeats <= 0)
                             return;
                     }
                 }
@@ -221,6 +238,9 @@ namespace TourBooking.Controller
                 Messages.UnexpectedError.WriteError();
             }
         }
+
+
+        // ================= GET ALL BOOKINGS =================
 
         public void GetAllBookings()
         {
@@ -246,6 +266,8 @@ namespace TourBooking.Controller
         }
 
 
+        // ================= GET BOOKING BY ID =================
+
         public void GetBookingById()
         {
             try
@@ -258,7 +280,8 @@ namespace TourBooking.Controller
 
                     try
                     {
-                        var booking = _bookingService.GetById(id);
+                        var booking =
+                            _bookingService.GetById(id);
 
                         ShowBookingInfo(booking);
 
@@ -270,7 +293,9 @@ namespace TourBooking.Controller
 
                         if (!InputHelper.ReadConfirmation(
                             Messages.ConfirmRetry))
+                        {
                             return;
+                        }
                     }
                 }
             }
@@ -278,11 +303,18 @@ namespace TourBooking.Controller
             {
                 Messages.OperationCancelled.WriteWarning();
             }
+            catch (ValidationException ex)
+            {
+                ex.Message.WriteError();
+            }
             catch (Exception)
             {
                 Messages.UnexpectedError.WriteError();
             }
         }
+
+
+        // ================= UPDATE BOOKING =================
 
         public void UpdateBooking()
         {
@@ -290,7 +322,9 @@ namespace TourBooking.Controller
             {
                 Booking existingBooking;
 
+
                 // BookingId validation
+
                 while (true)
                 {
                     int id = InputHelper.ReadPositiveInteger(
@@ -299,14 +333,17 @@ namespace TourBooking.Controller
 
                     try
                     {
-                        existingBooking = _bookingService.GetById(id);
+                        existingBooking =
+                            _bookingService.GetById(id);
 
-                        if (existingBooking.Status == BookingStatus.Cancelled)
+                        if (existingBooking.Status ==
+                            BookingStatus.Cancelled)
                         {
                             Messages.CancelledBookingCannotBeUpdated
                                 .WriteError();
                         }
-                        else if (existingBooking.Tour.StartDate <= DateTime.Now)
+                        else if (existingBooking.Tour.StartDate <=
+                                 DateTime.Now)
                         {
                             Messages.TourAlreadyStarted.WriteError();
                         }
@@ -322,69 +359,52 @@ namespace TourBooking.Controller
 
                     if (!InputHelper.ReadConfirmation(
                         Messages.ConfirmRetry))
+                    {
                         return;
+                    }
                 }
 
                 ShowBookingInfo(existingBooking);
 
                 Messages.KeepCurrentValue.WriteInfo();
 
-                string? customerName = null;
 
                 // CustomerName validation
-                while (true)
-                {
-                    Messages.EnterCustomerName.WriteInput();
-                    string? input = Console.ReadLine();
 
-                    if (input == null)
-                        throw new OperationCanceledException();
+                string? customerName =
+                    InputHelper.ReadOptionalString(
+                        Messages.EnterCustomerName,
+                        ValidationHelper.ValidateCustomerName);
 
-                    if (string.IsNullOrWhiteSpace(input))
-                        break;
-
-                    if (ValidationHelper.IsValidFullName(input))
-                    {
-                        customerName = input.Trim();
-                        break;
-                    }
-
-                    Messages.InvalidCustomerName.WriteError();
-                }
 
                 // SeatCount validation
+
                 while (true)
                 {
-                    Messages.EnterSeatCount.WriteInput();
-                    string? input = Console.ReadLine();
+                    int? seatCount =
+                        InputHelper.ReadOptionalPositiveInteger(
+                            Messages.EnterSeatCount);
 
-                    if (input == null)
-                        throw new OperationCanceledException();
-
-                    int? seatCount = null;
-
-                    if (!string.IsNullOrWhiteSpace(input))
+                    if (seatCount.HasValue)
                     {
-                        if (!ValidationHelper.IsValidPositiveInteger(input))
-                        {
-                            Messages.InvalidSeatCount.WriteError();
-                            continue;
-                        }
-
-                        seatCount = int.Parse(input.Trim());
-
                         int availableSeats =
                             _tourService.GetAvailableSeats(
                                 existingBooking.TourId);
 
                         int seatDifference =
-                            seatCount.Value - existingBooking.SeatCount;
+                            seatCount.Value -
+                            existingBooking.SeatCount;
 
                         if (seatDifference > availableSeats)
                         {
                             Messages.InsufficientSeats.WriteError();
 
-                            $"Maximum seat count: {existingBooking.SeatCount + availableSeats}".WriteWarning();
+                            int maximumSeatCount =
+                                existingBooking.SeatCount +
+                                availableSeats;
+
+                            $"Maximum seat count: {maximumSeatCount}"
+                                .WriteWarning();
 
                             continue;
                         }
@@ -400,7 +420,8 @@ namespace TourBooking.Controller
                         Messages.BookingUpdated.WriteSuccess();
 
                         var updatedBooking =
-                            _bookingService.GetById(existingBooking.Id);
+                            _bookingService.GetById(
+                                existingBooking.Id);
 
                         ShowBookingInfo(updatedBooking);
 
@@ -409,6 +430,17 @@ namespace TourBooking.Controller
                     catch (InsufficientSeatsException ex)
                     {
                         ex.Message.WriteError();
+
+                        int availableSeats =
+                            _tourService.GetAvailableSeats(
+                                existingBooking.TourId);
+
+                        int maximumSeatCount =
+                            existingBooking.SeatCount +
+                            availableSeats;
+
+                        $"Maximum seat count: {maximumSeatCount}"
+                            .WriteWarning();
                     }
                 }
             }
@@ -434,6 +466,9 @@ namespace TourBooking.Controller
             }
         }
 
+
+        // ================= DELETE BOOKING =================
+
         public void DeleteBooking()
         {
             try
@@ -446,12 +481,14 @@ namespace TourBooking.Controller
 
                     try
                     {
-                        var booking = _bookingService.GetById(id);
+                        var booking =
+                            _bookingService.GetById(id);
 
                         ShowBookingInfo(booking);
 
-                        bool confirmation = InputHelper.ReadConfirmation(
-                            Messages.ConfirmBookingDelete);
+                        bool confirmation =
+                            InputHelper.ReadConfirmation(
+                                Messages.ConfirmBookingDelete);
 
                         if (!confirmation)
                         {
@@ -471,7 +508,9 @@ namespace TourBooking.Controller
 
                         if (!InputHelper.ReadConfirmation(
                             Messages.ConfirmRetry))
+                        {
                             return;
+                        }
                     }
                 }
             }
@@ -489,20 +528,25 @@ namespace TourBooking.Controller
             }
         }
 
+
+        // ================= GET BOOKINGS BY TOUR =================
+
         public void GetBookingsByTour()
         {
             try
             {
                 while (true)
                 {
-                    int tourId = InputHelper.ReadPositiveInteger(
-                        Messages.EnterTourId,
-                        Messages.InvalidId);
+                    int tourId =
+                        InputHelper.ReadPositiveInteger(
+                            Messages.EnterTourId,
+                            Messages.InvalidId);
 
                     try
                     {
                         var bookings =
-                            _bookingService.GetBookingsByTour(tourId);
+                            _bookingService.GetBookingsByTour(
+                                tourId);
 
                         Messages.BookingListTitle.WriteTitle();
 
@@ -519,7 +563,9 @@ namespace TourBooking.Controller
 
                         if (!InputHelper.ReadConfirmation(
                             Messages.ConfirmRetry))
+                        {
                             return;
+                        }
                     }
                 }
             }
@@ -536,6 +582,9 @@ namespace TourBooking.Controller
                 Messages.UnexpectedError.WriteError();
             }
         }
+
+
+        // ================= SEARCH BOOKINGS =================
 
         public void SearchBookings()
         {
@@ -544,6 +593,7 @@ namespace TourBooking.Controller
                 while (true)
                 {
                     Messages.EnterCustomerKeyword.WriteInput();
+
                     string? customerName = Console.ReadLine();
 
                     if (customerName == null)
@@ -552,7 +602,8 @@ namespace TourBooking.Controller
                     try
                     {
                         var bookings =
-                            _bookingService.SearchBookings(customerName);
+                            _bookingService.SearchBookings(
+                                customerName);
 
                         Messages.BookingListTitle.WriteTitle();
 
@@ -569,7 +620,9 @@ namespace TourBooking.Controller
 
                         if (!InputHelper.ReadConfirmation(
                             Messages.ConfirmRetry))
+                        {
                             return;
+                        }
                     }
                 }
             }
@@ -577,25 +630,32 @@ namespace TourBooking.Controller
             {
                 Messages.OperationCancelled.WriteWarning();
             }
+            catch (ValidationException ex)
+            {
+                ex.Message.WriteError();
+            }
             catch (Exception)
             {
                 Messages.UnexpectedError.WriteError();
             }
         }
 
+
+        // ================= FILTER BOOKINGS =================
+
         public void FilterBookings()
         {
             try
             {
                 BookingStatus? status = null;
-                DateTime? startDate = null;
-                DateTime? endDate = null;
-                string sortDirection;
+
 
                 // Status validation
+
                 while (true)
                 {
                     Messages.EnterBookingStatus.WriteInput();
+
                     string? input = Console.ReadLine();
 
                     if (input == null)
@@ -621,70 +681,47 @@ namespace TourBooking.Controller
                     Messages.InvalidBookingStatus.WriteError();
                 }
 
+
                 // StartDate validation
-                while (true)
-                {
-                    Messages.EnterStartDate.WriteInput();
-                    string? input = Console.ReadLine();
 
-                    if (input == null)
-                        throw new OperationCanceledException();
+                DateTime? startDate =
+                    InputHelper.ReadOptionalDate(
+                        Messages.EnterStartDate,
+                        ValidationConstants.DateFormat);
 
-                    if (string.IsNullOrWhiteSpace(input))
-                        break;
-
-                    if (DateTime.TryParseExact(
-                        input.Trim(),
-                        ValidationConstants.DateFormat,
-                        CultureInfo.InvariantCulture,
-                        DateTimeStyles.None,
-                        out DateTime parsedDate))
-                    {
-                        startDate = parsedDate;
-                        break;
-                    }
-
-                    Messages.InvalidDateFormat.WriteError();
-                }
 
                 // EndDate validation
+
+                DateTime? endDate;
+
                 while (true)
                 {
-                    Messages.EnterEndDate.WriteInput();
-                    string? input = Console.ReadLine();
+                    endDate = InputHelper.ReadOptionalDate(
+                        Messages.EnterEndDate,
+                        ValidationConstants.DateFormat);
 
-                    if (input == null)
-                        throw new OperationCanceledException();
-
-                    if (string.IsNullOrWhiteSpace(input))
+                    if (!endDate.HasValue)
                         break;
 
-                    if (!DateTime.TryParseExact(
-                        input.Trim(),
-                        ValidationConstants.DateFormat,
-                        CultureInfo.InvariantCulture,
-                        DateTimeStyles.None,
-                        out DateTime parsedDate))
-                    {
-                        Messages.InvalidDateFormat.WriteError();
-                        continue;
-                    }
-
                     if (startDate.HasValue &&
-                        parsedDate.Date < startDate.Value.Date)
+                        endDate.Value.Date < startDate.Value.Date)
                     {
                         Messages.InvalidDateRange.WriteError();
                         continue;
                     }
 
-                    endDate = parsedDate;
                     break;
                 }
 
+
                 // SortDirection validation
+
+                string sortDirection;
+
                 while (true)
                 {
                     Messages.EnterSortDirection.WriteInput();
+
                     string? input = Console.ReadLine();
 
                     if (input == null)
@@ -692,20 +729,28 @@ namespace TourBooking.Controller
 
                     input = input.Trim().ToUpperInvariant();
 
-                    if (input == "1" || input == "ASC")
+                    if (input == "1" ||
+                        input == ValidationConstants.Ascending)
                     {
-                        sortDirection = ValidationConstants.Ascending;
+                        sortDirection =
+                            ValidationConstants.Ascending;
+
                         break;
                     }
 
-                    if (input == "2" || input == "DESC" || input == "")
+                    if (input == "2" ||
+                        input == ValidationConstants.Descending ||
+                        input == "")
                     {
-                        sortDirection = ValidationConstants.Descending;
+                        sortDirection =
+                            ValidationConstants.Descending;
+
                         break;
                     }
 
                     Messages.InvalidSortDirection.WriteError();
                 }
+
 
                 var bookings = _bookingService.FilterBookings(
                     status,
@@ -738,6 +783,9 @@ namespace TourBooking.Controller
             }
         }
 
+
+        // ================= CANCEL BOOKING =================
+
         public void CancelBooking()
         {
             try
@@ -750,16 +798,21 @@ namespace TourBooking.Controller
 
                     try
                     {
-                        var booking = _bookingService.GetById(id);
+                        var booking =
+                            _bookingService.GetById(id);
 
-                        if (booking.Status == BookingStatus.Cancelled)
+                        if (booking.Status ==
+                            BookingStatus.Cancelled)
+                        {
                             throw new OperationNotAllowedException(
                                 Messages.BookingAlreadyCancelled);
+                        }
 
                         ShowBookingInfo(booking);
 
-                        bool confirmation = InputHelper.ReadConfirmation(
-                            Messages.ConfirmBookingCancel);
+                        bool confirmation =
+                            InputHelper.ReadConfirmation(
+                                Messages.ConfirmBookingCancel);
 
                         if (!confirmation)
                         {
@@ -784,7 +837,9 @@ namespace TourBooking.Controller
 
                     if (!InputHelper.ReadConfirmation(
                         Messages.ConfirmRetry))
+                    {
                         return;
+                    }
                 }
             }
             catch (OperationCanceledException)
@@ -800,7 +855,5 @@ namespace TourBooking.Controller
                 Messages.UnexpectedError.WriteError();
             }
         }
-
-
     }
 }
