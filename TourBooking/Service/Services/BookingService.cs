@@ -20,38 +20,33 @@ namespace Service.Services
             _tourRepository = new TourRepository();
         }
 
+
+        // ================= CREATE =================
+
         public void Create(Booking booking)
         {
             if (booking == null)
-                throw new ValidationException(Messages.NullBooking);
+                throw new ValidationException(
+                    Messages.NullBooking);
 
-            if (string.IsNullOrWhiteSpace(booking.CustomerName))
-                throw new ValidationException(Messages.EmptyCustomerName);
+            ValidationHelper.ValidateCustomerName(
+                booking.CustomerName);
 
-            if (!ValidationHelper.IsValidFullName(booking.CustomerName))
-                throw new ValidationException(Messages.InvalidCustomerName);
+            ValidateSeatCount(booking.SeatCount);
 
-            if (booking.SeatCount < ValidationConstants.MinSeatCount)
-                throw new ValidationException(Messages.InvalidSeatCount);
-
-            if (!ValidationHelper.IsValidId(booking.TourId))
-                throw new ValidationException(Messages.InvalidId);
+            ValidationHelper.ValidateId(booking.TourId);
 
             var tour = _tourRepository.GetById(booking.TourId);
 
             if (tour == null)
-                throw new NotFoundException(Messages.TourNotFound);
+                throw new NotFoundException(
+                    Messages.TourNotFound);
 
             if (tour.StartDate <= DateTime.Now)
                 throw new OperationNotAllowedException(
                     Messages.TourAlreadyStarted);
 
-            int bookedSeats = _bookingRepository.GetAll()
-                .Where(b => b.TourId == tour.Id &&
-                            b.Status == BookingStatus.Active)
-                .Sum(b => b.SeatCount);
-
-            int availableSeats = tour.Capacity - bookedSeats;
+            int availableSeats = CalculateAvailableSeats(tour);
 
             if (booking.SeatCount > availableSeats)
                 throw new InsufficientSeatsException(
@@ -69,6 +64,9 @@ namespace Service.Services
             _bookingRepository.Add(booking);
         }
 
+
+        // ================= GET ALL =================
+
         public List<Booking> GetAll()
         {
             var bookings = _bookingRepository.GetAll("Tour")
@@ -84,19 +82,26 @@ namespace Service.Services
             return bookings;
         }
 
+
+        // ================= GET BY ID =================
+
         public Booking GetById(int? id)
         {
-            if (!ValidationHelper.IsValidId(id))
-                throw new ValidationException(Messages.InvalidId);
+            ValidationHelper.ValidateId(id);
 
             var booking = _bookingRepository.GetById(
-                id.GetValueOrDefault(), "Tour");
+                id.GetValueOrDefault(),
+                "Tour");
 
             if (booking == null)
-                throw new NotFoundException(Messages.BookingNotFound);
+                throw new NotFoundException(
+                    Messages.BookingNotFound);
 
             return booking;
         }
+
+
+        // ================= UPDATE =================
 
         public void Update(
             int? id,
@@ -112,7 +117,8 @@ namespace Service.Services
             var tour = _tourRepository.GetById(booking.TourId);
 
             if (tour == null)
-                throw new NotFoundException(Messages.TourNotFound);
+                throw new NotFoundException(
+                    Messages.TourNotFound);
 
             if (tour.StartDate <= DateTime.Now)
                 throw new OperationNotAllowedException(
@@ -120,46 +126,54 @@ namespace Service.Services
 
             string newCustomerName =
                 string.IsNullOrWhiteSpace(customerName)
-                ? booking.CustomerName
-                : customerName.Trim();
+                    ? booking.CustomerName
+                    : customerName.Trim();
 
-            int newSeatCount = seatCount ?? booking.SeatCount;
+            int newSeatCount =
+                seatCount ?? booking.SeatCount;
 
-            if (!ValidationHelper.IsValidFullName(newCustomerName))
-                throw new ValidationException(
-                    Messages.InvalidCustomerName);
+            ValidationHelper.ValidateCustomerName(
+                newCustomerName);
 
-            if (newSeatCount < ValidationConstants.MinSeatCount)
-                throw new ValidationException(Messages.InvalidSeatCount);
+            ValidateSeatCount(newSeatCount);
 
             int oldSeatCount = booking.SeatCount;
 
             decimal newTotalPrice = booking.TotalPrice;
 
-            int seatDifference = newSeatCount - oldSeatCount;
+            int seatDifference =
+                newSeatCount - oldSeatCount;
+
+
+            // Seat count increased
 
             if (seatDifference > 0)
             {
-                int bookedSeats = _bookingRepository.GetAll()
-                    .Where(b => b.TourId == tour.Id &&
-                                b.Status == BookingStatus.Active)
-                    .Sum(b => b.SeatCount);
-
-                int availableSeats = tour.Capacity - bookedSeats;
+                int availableSeats =
+                    CalculateAvailableSeats(tour);
 
                 if (seatDifference > availableSeats)
                     throw new InsufficientSeatsException(
                         Messages.InsufficientSeats);
 
-                newTotalPrice += seatDifference * tour.Price;
+                newTotalPrice +=
+                    seatDifference * tour.Price;
             }
+
+
+            // Seat count decreased
+
             else if (seatDifference < 0)
             {
                 decimal averagePrice =
                     booking.TotalPrice / oldSeatCount;
 
-                newTotalPrice = averagePrice * newSeatCount;
+                newTotalPrice =
+                    averagePrice * newSeatCount;
             }
+
+
+            // Round total price
 
             newTotalPrice = Math.Round(
                 newTotalPrice,
@@ -174,6 +188,9 @@ namespace Service.Services
             _bookingRepository.Update(booking);
         }
 
+
+        // ================= DELETE =================
+
         public void Delete(int? id)
         {
             var booking = GetById(id);
@@ -181,16 +198,19 @@ namespace Service.Services
             _bookingRepository.Delete(booking);
         }
 
+
+        // ================= GET BOOKINGS BY TOUR =================
+
         public List<Booking> GetBookingsByTour(int? tourId)
         {
-            if (!ValidationHelper.IsValidId(tourId))
-                throw new ValidationException(Messages.InvalidId);
+            ValidationHelper.ValidateId(tourId);
 
             var tour = _tourRepository.GetById(
                 tourId.GetValueOrDefault());
 
             if (tour == null)
-                throw new NotFoundException(Messages.TourNotFound);
+                throw new NotFoundException(
+                    Messages.TourNotFound);
 
             var bookings = _bookingRepository.GetAll("Tour")
                 .Where(b => b.TourId == tour.Id)
@@ -199,10 +219,14 @@ namespace Service.Services
                 .ToList();
 
             if (!bookings.Any())
-                throw new NotFoundException(Messages.NoBookingsForTour);
+                throw new NotFoundException(
+                    Messages.NoBookingsForTour);
 
             return bookings;
         }
+
+
+        // ================= SEARCH BOOKINGS =================
 
         public List<Booking> SearchBookings(string? customerName)
         {
@@ -211,10 +235,13 @@ namespace Service.Services
 
             if (!string.IsNullOrWhiteSpace(customerName))
             {
-                customerName = customerName.Trim().ToLower();
+                customerName =
+                    customerName.Trim().ToLowerInvariant();
 
                 bookings = bookings.Where(b =>
-                    b.CustomerName.ToLower().Contains(customerName));
+                    b.CustomerName
+                        .ToLowerInvariant()
+                        .Contains(customerName));
             }
 
             var result = bookings
@@ -223,10 +250,14 @@ namespace Service.Services
                 .ToList();
 
             if (!result.Any())
-                throw new NotFoundException(Messages.NoMatchingBookings);
+                throw new NotFoundException(
+                    Messages.NoMatchingBookings);
 
             return result;
         }
+
+
+        // ================= FILTER BOOKINGS =================
 
         public List<Booking> FilterBookings(
             BookingStatus? status,
@@ -239,11 +270,14 @@ namespace Service.Services
                 throw new ValidationException(
                     Messages.InvalidBookingStatus);
 
-            if (startDate.HasValue && endDate.HasValue &&
+            if (startDate.HasValue &&
+                endDate.HasValue &&
                 startDate.Value.Date > endDate.Value.Date)
-                throw new ValidationException(Messages.InvalidDateRange);
+                throw new ValidationException(
+                    Messages.InvalidDateRange);
 
-            sortDirection = sortDirection?.Trim().ToUpper();
+            sortDirection =
+                sortDirection?.Trim().ToUpperInvariant();
 
             if (string.IsNullOrWhiteSpace(sortDirection))
                 sortDirection = ValidationConstants.Descending;
@@ -262,11 +296,17 @@ namespace Service.Services
             var bookings = _bookingRepository.GetAll("Tour")
                 .AsEnumerable();
 
+
+            // Filter by status
+
             if (status.HasValue)
             {
                 bookings = bookings.Where(b =>
                     b.Status == status.Value);
             }
+
+
+            // Filter by start date
 
             if (startDate.HasValue)
             {
@@ -274,11 +314,17 @@ namespace Service.Services
                     b.CreatedAt.Date >= startDate.Value.Date);
             }
 
+
+            // Filter by end date
+
             if (endDate.HasValue)
             {
                 bookings = bookings.Where(b =>
                     b.CreatedAt.Date <= endDate.Value.Date);
             }
+
+
+            // Sort by seat count
 
             bool isAscending =
                 sortDirection == ValidationConstants.Ascending;
@@ -288,16 +334,21 @@ namespace Service.Services
                     .ThenByDescending(b => b.CreatedAt)
                     .ThenByDescending(b => b.Id)
                     .ToList()
+
                 : bookings.OrderByDescending(b => b.SeatCount)
                     .ThenByDescending(b => b.CreatedAt)
                     .ThenByDescending(b => b.Id)
                     .ToList();
 
             if (!result.Any())
-                throw new NotFoundException(Messages.NoMatchingBookings);
+                throw new NotFoundException(
+                    Messages.NoMatchingBookings);
 
             return result;
         }
+
+
+        // ================= CANCEL BOOKING =================
 
         public void CancelBooking(int? bookingId)
         {
@@ -308,9 +359,40 @@ namespace Service.Services
                     Messages.BookingAlreadyCancelled);
 
             booking.Status = BookingStatus.Cancelled;
+
             booking.UpdatedAt = DateTime.Now;
 
             _bookingRepository.Update(booking);
+        }
+
+
+        // ================= PRIVATE HELPER METHODS =================
+
+        private static void ValidateSeatCount(int seatCount)
+        {
+            if (seatCount < 0)
+                throw new ValidationException(
+                    Messages.NegativeNumberNotAllowed);
+
+            if (seatCount == 0)
+                throw new ValidationException(
+                    Messages.ZeroNotAllowed);
+
+            if (seatCount < ValidationConstants.MinSeatCount)
+                throw new ValidationException(
+                    Messages.InvalidSeatCount);
+        }
+
+
+        private int CalculateAvailableSeats(Tour tour)
+        {
+            int bookedSeats = _bookingRepository.GetAll()
+                .Where(b =>
+                    b.TourId == tour.Id &&
+                    b.Status == BookingStatus.Active)
+                .Sum(b => b.SeatCount);
+
+            return tour.Capacity - bookedSeats;
         }
     }
 }
