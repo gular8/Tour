@@ -41,6 +41,20 @@
         public const string InvalidFilterPrice = "Filter price cannot be negative.";
         public const string NoMatchingTours = "No matching tours found.";
         public const string NoBookedTours = "No tours with active bookings found.";
+        public const string TourNameTooShort = "Tour name must contain at least 3 letters.";
+        public const string TourNameInvalidStart = "Tour name must start with a letter.";
+        public const string TourNameInvalidCharacters = "Tour name contains invalid special characters.";
+        public const string TourNameInvalidFormat = "Tour name does not follow the required format.";
+        public const string DestinationTooShort = "Destination must contain at least 3 letters.";
+        public const string DestinationContainsDigits = "Destination cannot contain digits.";
+        public const string DestinationInvalidCharacters = "Destination can only contain letters, spaces and hyphens.";
+        public const string DestinationInvalidFormat = "Destination does not follow the required format.";
+        public const string InvalidIntegerFormat = "Please enter a valid whole number.";
+        public const string InvalidDecimalFormat = "Please enter a valid decimal number.";
+        public const string NegativeNumberNotAllowed = "Negative numbers are not allowed.";
+        public const string ZeroNotAllowed = "Value must be greater than zero.";
+        public const string NumberOutOfRange = "The entered number is too large or out of range.";
+        public const string PriceTooManyDecimalPlaces = "Price cannot contain more than two decimal places.";
 
 
         // ================= TOUR SUCCESS MESSAGES =================
@@ -124,6 +138,24 @@
         public const string InvalidCredentials = "Invalid email or password.";
         public const string ConfirmLoginRetry = "Would you like to try again? (Y/N):";
         public const string ConfirmRetry = "Would you like to try again? (Y/N):";
+        public const string FullNameContainsDigits = "Full name cannot contain digits.";
+        public const string FullNameInvalidCharacters = "Full name contains invalid special characters.";
+        public const string FullNameMissingParts = "Please enter both your first name and last name.";
+        public const string FullNameInvalidFormat = "Name parts must start and end with a letter.";
+        public const string CustomerNameContainsDigits = "Customer name cannot contain digits.";
+        public const string CustomerNameInvalidCharacters = "Customer name contains invalid special characters.";
+        public const string CustomerNameMissingParts = "Please enter the customer's first name and last name.";
+        public const string CustomerNameInvalidFormat = "Customer name parts must start and end with a letter.";
+        public const string EmailContainsWhitespace = "Email cannot contain spaces.";
+        public const string EmailMissingAtSign = "Email must contain an @ symbol.";
+        public const string EmailInvalidDomain = "Please enter a valid email domain.";
+        public const string EmailTooLong = "Email cannot exceed 254 characters.";
+        public const string PasswordTooShort = "Password must contain at least 8 characters.";
+        public const string PasswordMissingUppercase = "Password must contain at least one uppercase letter.";
+        public const string PasswordMissingLowercase = "Password must contain at least one lowercase letter.";
+        public const string PasswordMissingDigit = "Password must contain at least one digit.";
+        public const string PasswordMissingSpecialCharacter = "Password must contain at least one allowed special character.";
+        public const string PasswordContainsWhitespace = "Password cannot contain whitespace.";
 
 
         // ================= USER SUCCESS MESSAGES =================
