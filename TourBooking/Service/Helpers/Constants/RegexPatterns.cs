@@ -26,8 +26,11 @@
 
         // Numeric inputs
         public const string PositiveInteger = @"^[1-9][0-9]*$";
-
-        public const string DecimalNumber =
-            @"^[0-9]+(?:[.,][0-9]{1,2})?$";
+        public const string DecimalNumber = @"^[0-9]+(?:[.,][0-9]{1,2})?$";
+        public const string InvalidFullNameCharacters = @"[^\p{L} '-]";
+        public const string InvalidTourNameCharacters = @"[^\p{L}0-9 -]";
+        public const string InvalidDestinationCharacters = @"[^\p{L} -]";
+        public const string StartsWithLetter = @"^\p{L}";
+        public const string EmailDomain = @"^[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*\.[A-Za-z]{2,}$";
     }
 }
